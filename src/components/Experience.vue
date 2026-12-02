@@ -1,11 +1,6 @@
 <!-- src/components/Experience.vue -->
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
-import dayjs from 'dayjs'
-
-// 現職年資：從 2016/03 起算到今天，自動計算，避免寫死後過期
-const currentJobMonths = dayjs().diff(dayjs('2016-03-01'), 'month')
-const currentJobDuration = `${Math.floor(currentJobMonths / 12)}年${currentJobMonths % 12}個月`
 
 // 引入歷史經手網站圖片
 import img1758 from '@/assets/images/1758play.webp'
@@ -53,10 +48,10 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
       </div>
       
       <div class="space-y-12 border-l-2 border-slate-800 pl-6 ml-2">
-        <!-- 現職：購金車有限公司 -->
+        <!-- 購金車有限公司（2026/12/11 離職） -->
         <div class="relative">
           <span class="absolute -left-7.75 top-1.5 w-4 h-4 rounded-full bg-sky-500 border-4 border-slate-950"></span>
-          <div class="text-xs font-semibold text-sky-400 mb-1">2016/03 ～ 至今 ({{ currentJobDuration }})</div>
+          <div class="text-xs font-semibold text-sky-400 mb-1">2016/03 ～ 2026/12 (10年9個月)</div>
           <h3 class="text-xl font-bold text-white">資深全端工程師 ｜ 購金車有限公司</h3>
           
           <p class="text-slate-300 text-sm mt-2 leading-relaxed mb-4">
@@ -71,7 +66,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
           
           <div 
             class="bg-slate-900/80 border border-slate-800 rounded-xl p-4 hover:border-sky-500/50 transition cursor-pointer group flex items-center gap-4"
-            @click="openModal({ title: '購金車有限公司：aiB官方網站', period: '2016/03 - 至今', description: '以 Python（FastAPI）+ PostgreSQL + Docker 重寫電子發票、物流與廣告數據系統。延續我在 a.m.z 以 PHP 建置第一代的經驗，這次改善了背景排程與失敗重試、對帳自動化，以及新增物流商的擴充性。', image: imgAib })"
+            @click="openModal({ title: '購金車有限公司：aiB官方網站', period: '2016/03 - 2026/12', description: '以 Python（FastAPI）+ PostgreSQL + Docker 重寫電子發票、物流與廣告數據系統。延續我在 a.m.z 以 PHP 建置第一代的經驗，這次改善了背景排程與失敗重試、對帳自動化，以及新增物流商的擴充性。', image: imgAib })"
           >
             <img data-print="hide" :src="imgAib" alt="aiB官方網站" class="w-24 h-16 object-cover rounded-lg border border-slate-800 group-hover:scale-105 transition" />
             <div>
