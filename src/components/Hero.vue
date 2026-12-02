@@ -1,7 +1,14 @@
 <!-- src/components/Hero.vue -->
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 const isModalOpen = ref(false)
+
+// 按 Esc 關閉大頭照預覽
+const onKeydown = (e: KeyboardEvent) => {
+  if (e.key === 'Escape') isModalOpen.value = false
+}
+onMounted(() => window.addEventListener('keydown', onKeydown))
+onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
