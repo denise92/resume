@@ -63,7 +63,7 @@ const currentYear = new Date().getFullYear()
 
       <!-- 潛水：主要篇幅 -->
       <section id="diving" class="scroll-mt-24">
-        <h2 class="mb-4 border-l-4 border-cyan-400 pl-4 text-2xl font-bold md:text-3xl">潛水</h2>
+        <h2 class="mb-4 border-l-4 border-cyan-400 pl-4 text-2xl font-bold md:text-3xl">潛水興趣</h2>
         <p class="mb-8 max-w-3xl text-lg leading-relaxed text-slate-300">{{ diving.intro }}</p>
 
         <h3 class="mb-4 text-xl font-semibold text-white">潛水證照</h3>
