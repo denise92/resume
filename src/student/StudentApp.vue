@@ -3,6 +3,7 @@
 import { student, work, study, diving, links, agencies } from './data'
 import NavBar from './components/NavBar.vue'
 import SpotGallery from './components/SpotGallery.vue'
+import BackToTop from './components/BackToTop.vue'
 import TodoText from './components/TodoText.vue'
 
 const currentYear = new Date().getFullYear()
@@ -117,5 +118,7 @@ const currentYear = new Date().getFullYear()
     <footer class="border-t border-slate-900 py-8 text-center text-xs text-slate-500">
       <p>© {{ currentYear }} {{ student.name }}｜{{ student.school }} {{ student.department }}</p>
     </footer>
+
+    <BackToTop />
   </div>
 </template>
