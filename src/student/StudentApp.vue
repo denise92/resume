@@ -4,6 +4,8 @@ import { student, work, study, diving, links, agencies } from './data'
 import NavBar from './components/NavBar.vue'
 import SpotGallery from './components/SpotGallery.vue'
 import BackToTop from './components/BackToTop.vue'
+// 直接沿用履歷的工作經歷元件，內容只維護一份
+import Experience from '../components/Experience.vue'
 import TodoText from './components/TodoText.vue'
 
 const currentYear = new Date().getFullYear()
@@ -55,6 +57,9 @@ const currentYear = new Date().getFullYear()
           </div>
         </div>
       </section>
+
+      <!-- 工作經歷：與履歷共用同一個元件；去掉它自帶的背景與留白，融入這頁的版面 -->
+      <Experience id="experience" class="scroll-mt-24 border-0! bg-transparent! px-0! py-0!" />
 
       <!-- 潛水：主要篇幅 -->
       <section id="diving" class="scroll-mt-24">
