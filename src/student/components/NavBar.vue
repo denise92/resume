@@ -6,7 +6,7 @@ const isMenuOpen = ref(false)
 const navItems = [
   { href: '#about', label: '關於我' },
   { href: '#experience', label: '工作經歷' },
-  { href: '#spots', label: '潛點照片' },
+  { href: '#diving', label: '潛水興趣' },
   { href: '#links', label: '相關連結' },
 ]
 </script>
