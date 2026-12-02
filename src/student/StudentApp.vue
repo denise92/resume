@@ -1,6 +1,6 @@
 <!-- src/student/StudentApp.vue：國立空中大學 自我介紹頁 -->
 <script setup lang="ts">
-import { student, work, study, diving, photos, links } from './data'
+import { student, work, study, diving, photos, links, agencies } from './data'
 import NavBar from './components/NavBar.vue'
 import PhotoGallery from './components/PhotoGallery.vue'
 import TodoText from './components/TodoText.vue'
@@ -71,10 +71,17 @@ const currentYear = new Date().getFullYear()
         <div class="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div
             v-for="cert in diving.certs"
-            :key="cert.name"
+            :key="cert.agency + cert.name"
             class="rounded-2xl border border-cyan-900/60 bg-cyan-950/30 p-5"
           >
-            <p class="mb-1 text-2xl">🎖️</p>
+            <div class="mb-3 flex items-center justify-between">
+              <span
+                class="rounded-md border px-2.5 py-0.5 text-xs font-bold tracking-widest"
+                :class="agencies[cert.agency].badge"
+                :title="agencies[cert.agency].full"
+              >{{ cert.agency }}</span>
+              <span class="text-xl" aria-hidden="true">🤿</span>
+            </div>
             <p class="font-bold text-white">{{ cert.name }}</p>
             <p class="text-sm text-cyan-300">{{ cert.level }}</p>
           </div>

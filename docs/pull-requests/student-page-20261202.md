@@ -23,7 +23,7 @@
 - Hero：水下照片背景、大頭照、姓名、學號 114222362、國立空中大學 管理與資訊學系
 - 關於我：工作（全端工程師，文字與履歷一致）、學習
 - 潛水：
-  - 證照：PADI Open Water Diver、PADI Advanced Open Water Diver、ADIP NITROX Diver
+  - 證照：PADI Open Water Diver、PADI Advanced Open Water Diver、ADIP Nitrox Diver
   - 去過的潛點：馬爾地夫 四方線、馬來西亞 西巴丹、泰國 斯米蘭、印尼 班達海與土藍奔、菲律賓 吐巴塔哈
   - 印象最深的一次：馬爾地夫夜潛遇到洗衣機流
 - 水下照片牆：手機 1 欄、平板 2 欄、桌機 3 欄，點圖放大，可用方向鍵切換、Esc 關閉

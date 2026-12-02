@@ -25,17 +25,23 @@ export const study = {
   summary: '在空大讀管理與資訊學系，把系統分析、資料庫設計和軟體工程的課程內容用在自己的個人專案上。',
 }
 
-export type Cert = { name: string; level: string }
+export type Cert = { agency: 'PADI' | 'ADIP'; name: string; level: string }
 export type DiveSpot = { country: string; site: string }
 export type Photo = { file: string; caption: string }
 export type LinkItem = { label: string; desc: string; href: string; external: boolean }
 
+// 證照機構以文字徽章呈現（非會員不得使用 PADI 等機構的官方 logo）
+export const agencies = {
+  PADI: { full: 'Professional Association of Diving Instructors', badge: 'bg-sky-500/15 text-sky-300 border-sky-400/40' },
+  ADIP: { full: 'Association Des Instructeurs de Plongée', badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/40' },
+} as const
+
 export const diving = {
   intro: '工作之餘喜歡休閒潛水。水下的環境教會我保持冷靜、按部就班地處理突發狀況。',
   certs: [
-    { name: 'PADI Open Water Diver', level: '開放水域潛水員' },
-    { name: 'PADI Advanced Open Water Diver', level: '進階開放水域潛水員' },
-    { name: 'ADIP NITROX Diver', level: '高氧潛水員' },
+    { agency: 'PADI', name: 'Open Water Diver', level: '開放水域潛水員' },
+    { agency: 'PADI', name: 'Advanced Open Water Diver', level: '進階開放水域潛水員' },
+    { agency: 'ADIP', name: 'Nitrox Diver', level: '高氧潛水員' },
   ] as Cert[],
   spots: [
     { country: '馬爾地夫', site: '四方線' },
