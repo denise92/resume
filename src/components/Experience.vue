@@ -1,6 +1,6 @@
 <!-- src/components/Experience.vue -->
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 import dayjs from 'dayjs'
 
 // 現職年資：從 2016/03 起算到今天，自動計算，避免寫死後過期
@@ -35,6 +35,13 @@ const openModal = (proj: HistoryProject) => {
 const closeModal = () => {
   selectedImage.value = null
 }
+
+// 按 Esc 關閉網站預覽
+const onKeydown = (e: KeyboardEvent) => {
+  if (e.key === 'Escape' && selectedImage.value) closeModal()
+}
+onMounted(() => window.addEventListener('keydown', onKeydown))
+onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 </script>
 <template>
   <section class="py-20 bg-slate-950 text-white px-6 border-t border-slate-900">
