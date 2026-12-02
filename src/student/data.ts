@@ -18,16 +18,16 @@ export const student = {
 export const work = {
   title: '全端工程師',
   summary:
-    '我在電商公司寫程式，負責公司內部的系統：電子發票開立與對帳、物流出貨與貨態追蹤、廣告數據整合。工作的重點是把每天重複的人工作業改成自動處理。',
+    '從事網站的前後端開發工作，主要是在電商公司負責網站功能的開發與維護，資料庫結構設計與管理。',
 }
 
 export const study = {
-  summary: '在空大讀管理與資訊學系，把系統分析、資料庫設計和軟體工程的課程內容用在自己的個人專案上。',
+  summary: '在空大讀管理與資訊學系，學習系統分析、資料庫設計和軟體工程的課程，並將修課的內容整合後運用在自己的個人專案上。',
 }
 
 export type Cert = { agency: 'PADI' | 'ADIP'; name: string; level: string }
-export type DiveSpot = { country: string; site: string }
-export type Photo = { file: string; caption: string }
+// file：照片檔名，放在 src/assets/images/diving/；caption：照片說明，留空就不顯示
+export type DiveSpot = { country: string; site: string; file: string; caption: string }
 export type LinkItem = { label: string; desc: string; href: string; external: boolean }
 
 // 證照機構以文字徽章呈現（非會員不得使用 PADI 等機構的官方 logo）
@@ -43,29 +43,20 @@ export const diving = {
     { agency: 'PADI', name: 'Advanced Open Water Diver', level: '進階開放水域潛水員' },
     { agency: 'ADIP', name: 'Nitrox Diver', level: '高氧潛水員' },
   ] as Cert[],
+  // 一個潛點一張照片：照片檔不存在時顯示佔位框，放入檔案後自動換成照片
   spots: [
-    { country: '馬爾地夫', site: '四方線' },
-    { country: '馬來西亞', site: '西巴丹' },
-    { country: '泰國', site: '斯米蘭' },
-    { country: '印尼', site: '班達海、土藍奔' },
-    { country: '菲律賓', site: '吐巴塔哈' },
+    { country: '馬爾地夫', site: '四方線', file: 'maldives.webp', caption: '' },
+    { country: '馬來西亞', site: '西巴丹', file: 'sipadan.webp', caption: '' },
+    { country: '泰國', site: '斯米蘭', file: 'similan.webp', caption: '' },
+    { country: '印尼', site: '班達海', file: 'banda.webp', caption: '' },
+    { country: '印尼', site: '土藍奔', file: 'tulamben.webp', caption: '' },
+    { country: '菲律賓', site: '吐巴塔哈', file: 'tubbataha.webp', caption: '' },
   ] as DiveSpot[],
   story: {
     title: '馬爾地夫：差點被洗衣機流捲走',
     body: '剛學會潛水，為了考 AOW，就直接報名了馬爾地夫的潛旅團。夜潛時遇到洗衣機流，水流方向一直亂轉，差點被捲走。',
   },
 }
-
-// 水下照片：把照片放進 src/assets/images/diving/，檔名對應下面的 file。
-// 檔案不存在時會顯示佔位框；要加照片就在陣列多加一筆。
-export const photos: Photo[] = [
-  { file: '01.webp', caption: '' },
-  { file: '02.webp', caption: '' },
-  { file: '03.webp', caption: '' },
-  { file: '04.webp', caption: '' },
-  { file: '05.webp', caption: '' },
-  { file: '06.webp', caption: '' },
-]
 
 // 自動讀取 diving 資料夾內的照片（支援 webp / jpg / jpeg / png）
 const divingImages = import.meta.glob<string>('../assets/images/diving/*.{webp,jpg,jpeg,png}', {
