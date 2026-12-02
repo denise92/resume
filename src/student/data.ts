@@ -45,16 +45,16 @@ export const diving = {
   ] as Cert[],
   // 一個潛點一張照片：照片檔不存在時顯示佔位框，放入檔案後自動換成照片
   spots: [
-    { country: '馬爾地夫', site: '四方線', file: 'maldives.webp', caption: '' },
-    { country: '馬來西亞', site: '西巴丹', file: 'sipadan.webp', caption: '' },
-    { country: '泰國', site: '斯米蘭', file: 'similan.webp', caption: '' },
+    { country: '馬爾地夫', site: '四方線', file: 'maldives.jpg', caption: '' },
+    { country: '馬來西亞', site: '西巴丹', file: 'sipadan.jpg', caption: '' },
+    { country: '泰國', site: '斯米蘭', file: 'similan.jpg', caption: '' },
     { country: '印尼', site: '班達海', file: 'banda.webp', caption: '' },
-    { country: '印尼', site: '土藍奔', file: 'tulamben.webp', caption: '' },
-    { country: '菲律賓', site: '吐巴塔哈', file: 'tubbataha.webp', caption: '' },
+    { country: '帛琉', site: '德國水道', file: 'palau.jpg', caption: '' },
+    { country: '菲律賓', site: '吐巴塔哈', file: 'tubbataha.jpg', caption: '' },
   ] as DiveSpot[],
   story: {
     title: '馬爾地夫：差點被洗衣機流捲走',
-    body: '剛學會潛水，為了考 AOW，就直接報名了馬爾地夫的潛旅團。夜潛時遇到洗衣機流，水流方向一直亂轉，差點被捲走。',
+    body: '剛學會潛水拿到了OW證照，為了考 AOW，就直接報名了馬爾地夫的潛旅團。在夜潛時遇到了洗衣機強流差點被捲走，後來在氧氣用盡之前被教練找到並且安全返回。',
   },
 }
 

@@ -47,7 +47,7 @@
 { country: '馬爾地夫', site: '四方線', file: 'maldives.webp', caption: '' }
 ```
 
-1.  把照片放進 `src/assets/images/diving/`，檔名和 `file` 一樣（例如 `maldives.webp`）。建議先轉成 webp，每張 300 KB 以下
+1.  把照片放進 `src/assets/images/diving/`，檔名和 `file` 一樣（例如 `maldives.webp`，jpg / png 也可以，副檔名要和 `file` 一致）。每張建議 300 KB 以下
 2.  檔案不存在時，該潛點會顯示「照片準備中」佔位框；放入檔案後自動換成照片
 3.  要加潛點就在 `spots` 多加一筆；`caption` 是照片說明，留空就不顯示
 
