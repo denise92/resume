@@ -67,28 +67,36 @@ const currentYear = new Date().getFullYear()
         <h2 class="mb-4 border-l-4 border-cyan-400 pl-4 text-2xl font-bold md:text-3xl">潛水</h2>
         <p class="mb-8 max-w-3xl text-lg leading-relaxed text-slate-300">{{ diving.intro }}</p>
 
+        <h3 class="mb-4 text-xl font-semibold text-white">潛水證照</h3>
         <div class="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div
-            v-for="stat in diving.stats"
-            :key="stat.label"
-            class="rounded-2xl border border-cyan-900/60 bg-cyan-950/30 p-5 text-center"
+            v-for="cert in diving.certs"
+            :key="cert.name"
+            class="rounded-2xl border border-cyan-900/60 bg-cyan-950/30 p-5"
           >
-            <p class="mb-1 text-sm text-cyan-300">{{ stat.label }}</p>
-            <p class="text-xl font-bold text-white"><TodoText :value="stat.value" /></p>
+            <p class="mb-1 text-2xl">🎖️</p>
+            <p class="font-bold text-white">{{ cert.name }}</p>
+            <p class="text-sm text-cyan-300">{{ cert.level }}</p>
           </div>
         </div>
 
         <h3 class="mb-4 text-xl font-semibold text-white">去過的潛點</h3>
-        <div v-if="diving.spots.length" class="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <div v-for="spot in diving.spots" :key="spot.name" class="rounded-2xl border border-slate-700/70 bg-slate-900/60 p-5">
-            <p class="mb-1 font-semibold text-cyan-200">📍 {{ spot.name }}</p>
-            <p class="text-sm leading-relaxed text-slate-300">{{ spot.note }}</p>
-          </div>
-        </div>
-        <p v-else class="mb-10"><TodoText value="" label="潛點清單" /></p>
+        <ul class="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <li
+            v-for="spot in diving.spots"
+            :key="spot.country"
+            class="rounded-2xl border border-slate-700/70 bg-slate-900/60 p-4 text-center"
+          >
+            <p class="text-sm text-slate-400">📍 {{ spot.country }}</p>
+            <p class="font-semibold text-cyan-200">{{ spot.site }}</p>
+          </li>
+        </ul>
 
         <h3 class="mb-4 text-xl font-semibold text-white">印象最深的一次</h3>
-        <p class="max-w-3xl leading-relaxed text-slate-300"><TodoText :value="diving.story" label="潛水故事" /></p>
+        <div class="max-w-3xl rounded-2xl border-l-4 border-amber-400/70 bg-slate-900/60 p-6">
+          <p class="mb-2 font-semibold text-amber-200">🌊 {{ diving.story.title }}</p>
+          <p class="leading-relaxed text-slate-300">{{ diving.story.body }}</p>
+        </div>
       </section>
 
       <!-- 水下照片 -->

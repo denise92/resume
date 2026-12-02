@@ -3,6 +3,7 @@
 個人履歷與技術作品集網站，透過網頁呈現專業經歷、技術能力、企業系統開發實績及個人專案，讓訪客能快速了解開發者的技術背景與實務經驗。
 
 -   **Live Website:** https://denise92.github.io/resume/
+-   **空大自我介紹頁:** https://denise92.github.io/resume/student/
 -   **GitHub Repository:** https://github.com/denise92/resume
 
 ------------------------------------------------------------------------
@@ -29,6 +30,21 @@
 -   **Contact**：聯絡及作品相關連結。
 
 > 實際呈現內容以線上網站目前版本為準；企業專案資訊以不揭露公司機密、客戶資料及敏感系統資訊為原則。
+
+## 空大自我介紹頁（/student/）
+
+同一個專案的第二個頁面，給國立空中大學課程使用：姓名與學號、工作簡介、潛水經歷、水下照片與相關連結。
+
+-   入口：`student/index.html`，程式在 `src/student/`
+-   所有文字都在 `src/student/data.ts`，改內容只要改這個檔案
+-   `vite.config.ts` 的 `build.rollupOptions.input` 設定了兩個入口，一次 build、一次部署兩個頁面
+
+### 替換或新增水下照片
+
+1.  把照片放進 `src/assets/images/diving/`，建議先轉成 webp，每張 300 KB 以下
+2.  檔名對應 `src/student/data.ts` 裡 `photos` 的 `file`（例如 `02.webp`），檔案不存在時頁面會顯示「照片準備中」佔位框
+3.  要加照片就在 `photos` 多加一筆 `{ file: '07.webp', caption: '地點與說明' }`
+4.  `caption` 是照片下方的說明文字，留空就不顯示
 
 ## 技術架構
 
