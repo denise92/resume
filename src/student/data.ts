@@ -19,11 +19,11 @@ export const student = {
 export const work = {
   title: '全端工程師',
   summary:
-    '從事網站的前後端開發工作，主要是在電商公司負責網站功能的開發與維護，資料庫結構設計與管理。',
+    '我在電商公司擔任網站前後端工程師，負責網站功能的開發與維護，以及資料庫的結構設計與管理。',
 }
 
 export const study = {
-  summary: '在空大讀管理與資訊學系，學習系統分析、資料庫設計和軟體工程的課程，並將修課的內容整合後運用在自己的個人專案上。',
+  summary: '目前就讀空大管理與資訊學系，修習系統分析、資料庫設計與軟體工程等課程，並把課堂所學整合運用在自己的個人專案上。',
 }
 
 export type Cert = { agency: 'PADI' | 'ADIP'; name: string; level: string }
@@ -38,7 +38,7 @@ export const agencies = {
 } as const
 
 export const diving = {
-  intro: '工作之餘喜歡休閒潛水。水下的環境教會我保持冷靜、按部就班地處理突發狀況。',
+  intro: '工作之餘，我喜歡休閒潛水。在水下遇到突發狀況時，要保持冷靜、按部就班地處理，這是潛水教會我的事。',
   certs: [
     { agency: 'PADI', name: 'Open Water Diver', level: '開放水域潛水員' },
     { agency: 'PADI', name: 'Advanced Open Water Diver', level: '進階開放水域潛水員' },
@@ -54,8 +54,8 @@ export const diving = {
     { country: '菲律賓', site: '吐巴塔哈', file: 'tubbataha.jpg', caption: '' },
   ] as DiveSpot[],
   story: {
-    title: '馬爾地夫：差點被洗衣機流捲走',
-    body: '剛學會潛水拿到了OW證照，為了考 AOW，就直接報名了馬爾地夫的潛旅團。在夜潛時遇到了洗衣機強流差點被捲走，後來在氧氣用盡之前被教練找到並且安全返回。',
+    title: '馬爾地夫夜潛：差點被洗衣機流捲走',
+    body: '剛拿到 OW 證照不久，為了考 AOW，我直接報名了馬爾地夫的潛旅團。一次夜潛時遇上洗衣機強流，差點被捲走；幸好在氣瓶的氣用完之前，教練找到了我，最後平安返回。',
   },
 }
 

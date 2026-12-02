@@ -86,7 +86,7 @@ const currentYear = new Date().getFullYear()
           <SpotGallery :spots="diving.spots" />
         </div>
 
-        <h3 class="mb-4 text-xl font-semibold text-white">印象最深的一次</h3>
+        <h3 class="mb-4 text-xl font-semibold text-white">印象最深的一次潛水</h3>
         <div class="max-w-3xl rounded-2xl border-l-4 border-amber-400/70 bg-slate-900/60 p-6">
           <p class="mb-2 font-semibold text-amber-200">🌊 {{ diving.story.title }}</p>
           <p class="leading-relaxed text-slate-300">{{ diving.story.body }}</p>
