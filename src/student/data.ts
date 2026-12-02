@@ -48,7 +48,7 @@ export const diving = {
     { country: '馬爾地夫', site: '四方線', file: 'maldives.jpg', caption: '' },
     { country: '馬來西亞', site: '西巴丹', file: 'sipadan.jpg', caption: '' },
     { country: '泰國', site: '斯米蘭', file: 'similan.jpg', caption: '' },
-    { country: '印尼', site: '班達海', file: 'banda.webp', caption: '' },
+    { country: '印尼', site: '班達海', file: 'banda.jpg', caption: '' },
     { country: '帛琉', site: '德國水道', file: 'palau.jpg', caption: '' },
     { country: '菲律賓', site: '吐巴塔哈', file: 'tubbataha.jpg', caption: '' },
   ] as DiveSpot[],
