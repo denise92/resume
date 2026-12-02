@@ -1,7 +1,8 @@
 // 空大自我介紹頁的所有內容集中在這裡，改文字只需要改這個檔案。
 // 空字串會在畫面上顯示「待補」，上線前要全部填完。
 import coverImg from '@/assets/images/cover.webp'
-import profileImg from '@/assets/images/profile.webp'
+// 空大頁使用潛水照當大頭照；履歷頁仍用 profile.webp
+import profileImg from '@/assets/images/student-profile.jpg'
 
 export const student = {
   name: '徐瑄伶',
