@@ -1,8 +1,8 @@
 <!-- src/student/StudentApp.vue：國立空中大學 自我介紹頁 -->
 <script setup lang="ts">
-import { student, work, study, diving, photos, links, agencies } from './data'
+import { student, work, study, diving, links, agencies } from './data'
 import NavBar from './components/NavBar.vue'
-import PhotoGallery from './components/PhotoGallery.vue'
+import SpotGallery from './components/SpotGallery.vue'
 import TodoText from './components/TodoText.vue'
 
 const currentYear = new Date().getFullYear()
@@ -34,14 +34,7 @@ const currentYear = new Date().getFullYear()
         <p class="mb-8 text-lg text-slate-200 md:text-xl">
           學號：<TodoText :value="student.studentId" label="學號" />
         </p>
-        <div class="flex flex-col gap-3 sm:flex-row">
-          <a href="#diving" class="rounded-xl bg-cyan-600 px-6 py-3 font-medium text-white shadow-lg shadow-cyan-950/50 transition hover:bg-cyan-500">
-            🤿 看我的潛水紀錄
-          </a>
-          <a href="#links" class="rounded-xl border border-slate-600 bg-slate-900/60 px-6 py-3 font-medium text-slate-200 transition hover:bg-slate-800">
-            🔗 相關連結
-          </a>
-        </div>
+        
       </div>
     </section>
 
@@ -87,29 +80,16 @@ const currentYear = new Date().getFullYear()
           </div>
         </div>
 
-        <h3 class="mb-4 text-xl font-semibold text-white">去過的潛點</h3>
-        <ul class="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          <li
-            v-for="spot in diving.spots"
-            :key="spot.country"
-            class="rounded-2xl border border-slate-700/70 bg-slate-900/60 p-4 text-center"
-          >
-            <p class="text-sm text-slate-400">📍 {{ spot.country }}</p>
-            <p class="font-semibold text-cyan-200">{{ spot.site }}</p>
-          </li>
-        </ul>
+        <h3 id="spots" class="mb-4 scroll-mt-24 text-xl font-semibold text-white">去過的潛點</h3>
+        <div class="mb-10">
+          <SpotGallery :spots="diving.spots" />
+        </div>
 
         <h3 class="mb-4 text-xl font-semibold text-white">印象最深的一次</h3>
         <div class="max-w-3xl rounded-2xl border-l-4 border-amber-400/70 bg-slate-900/60 p-6">
           <p class="mb-2 font-semibold text-amber-200">🌊 {{ diving.story.title }}</p>
           <p class="leading-relaxed text-slate-300">{{ diving.story.body }}</p>
         </div>
-      </section>
-
-      <!-- 水下照片 -->
-      <section id="photos" class="scroll-mt-24">
-        <h2 class="mb-8 border-l-4 border-cyan-400 pl-4 text-2xl font-bold md:text-3xl">水下照片</h2>
-        <PhotoGallery :photos="photos" />
       </section>
 
       <!-- 相關連結 -->
