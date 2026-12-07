@@ -28,7 +28,7 @@ export const study = {
 
 export type Cert = { agency: 'PADI' | 'ADIP'; name: string; level: string }
 // file：照片檔名，放在 src/assets/images/diving/；caption：照片說明，留空就不顯示
-export type DiveSpot = { country: string; site: string; file: string; caption: string }
+export type DiveSpot = { country: string; countryEn: string; site: string; file: string; caption: string }
 export type LinkItem = { label: string; desc: string; href: string; external: boolean }
 
 // 證照機構以文字徽章呈現（非會員不得使用 PADI 等機構的官方 logo）
@@ -46,12 +46,12 @@ export const diving = {
   ] as Cert[],
   // 一個潛點一張照片：照片檔不存在時顯示佔位框，放入檔案後自動換成照片
   spots: [
-    { country: '馬爾地夫', site: '四方線', file: 'maldives.jpg', caption: '' },
-    { country: '馬來西亞', site: '西巴丹', file: 'sipadan.jpg', caption: '' },
-    { country: '泰國', site: '斯米蘭', file: 'similan.jpg', caption: '' },
-    { country: '印尼', site: '班達海', file: 'banda.jpg', caption: '' },
-    { country: '帛琉', site: '德國水道', file: 'palau.jpg', caption: '' },
-    { country: '菲律賓', site: '吐巴塔哈', file: 'tubbataha.jpg', caption: '' },
+    { country: '馬爾地夫', countryEn: 'MALDIVES', site: '四方線', file: 'maldives.jpg', caption: '魟魚和魚群' },
+    { country: '馬來西亞', countryEn: 'MALAYSIA', site: '西巴丹', file: 'sipadan.jpg', caption: '海邊夕陽' },
+    { country: '泰國', countryEn: 'THAILAND', site: '斯米蘭', file: 'similan.jpg', caption: '水下團體合照' },
+    { country: '印尼', countryEn: 'INDONESIA', site: '班達海', file: 'banda.jpg', caption: '一群雙髻鯊和潛水員' },
+    { country: '帛琉', countryEn: 'PALAU', site: '德國水道', file: 'palau.jpg', caption: '由下往上拍的鬼蝠魟' },
+    { country: '菲律賓', countryEn: 'PHILIPPINES', site: '吐巴塔哈', file: 'tubbataha.jpg', caption: '潛水船和海面' },
   ] as DiveSpot[],
   story: {
     title: '馬爾地夫夜潛：差點被洗衣機流捲走',
