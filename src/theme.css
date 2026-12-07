@@ -1,0 +1,36 @@
+/* 共用淺綠色系配色（履歷頁與空大自我介紹頁共用）
+   用法：bg-brand、text-ink、border-line、bg-page… 皆為 Tailwind 色彩 utility
+   注意：accent 橘色配白字對比不足，只用在色塊、大數字或圖示，不放一般文字 */
+@theme {
+  /* 品牌色 */
+  --color-brand: #5D7F41;
+  --color-brand-hover: #4A6833;
+  --color-brand-pressed: #3A5029;
+  --color-brand-soft: #81B46A;
+  --color-brand-visited: #7BA05D;
+  --color-accent: #FFA641;
+
+  /* 功能色與其淺色背景 */
+  --color-info: #6CAEE0;
+  --color-info-bg: #EBF3FE;
+  --color-info-ink: #1E5A8A;
+  --color-warning: #F4C542;
+  --color-warning-bg: #FFFAE6;
+  --color-error: #E57373;
+  --color-error-bg: #FEF2F2;
+  --color-success-bg: #ECF7EC;
+
+  /* 背景 */
+  --color-page: #F7FAF2;
+  --color-section: #EDF4E3;
+  --color-card: #FFFFFF;
+  --color-hover: #F2F8EC;
+
+  /* 文字與線條 */
+  --color-ink: #1F2937;
+  --color-ink-2: #495057;
+  --color-ink-3: #6B7280;
+  --color-line: #D1D5DB;
+  --color-line-soft: #E5E7EB;
+  --color-muted: #F3F4F6;
+}

@@ -28,13 +28,13 @@ export const study = {
 
 export type Cert = { agency: 'PADI' | 'ADIP'; name: string; level: string }
 // file：照片檔名，放在 src/assets/images/diving/；caption：照片說明，留空就不顯示
-export type DiveSpot = { country: string; site: string; file: string; caption: string }
+export type DiveSpot = { country: string; countryEn: string; site: string; file: string; caption: string }
 export type LinkItem = { label: string; desc: string; href: string; external: boolean }
 
 // 證照機構以文字徽章呈現（非會員不得使用 PADI 等機構的官方 logo）
 export const agencies = {
-  PADI: { full: 'Professional Association of Diving Instructors', badge: 'bg-sky-500/15 text-sky-300 border-sky-400/40' },
-  ADIP: { full: 'Association Des Instructeurs de Plongée', badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/40' },
+  PADI: { full: 'Professional Association of Diving Instructors', badge: 'bg-info-bg text-info-ink border-info/50' },
+  ADIP: { full: 'Association Des Instructeurs de Plongée', badge: 'bg-success-bg text-brand-pressed border-brand-soft/60' },
 } as const
 
 export const diving = {
@@ -46,18 +46,21 @@ export const diving = {
   ] as Cert[],
   // 一個潛點一張照片：照片檔不存在時顯示佔位框，放入檔案後自動換成照片
   spots: [
-    { country: '馬爾地夫', site: '四方線', file: 'maldives.jpg', caption: '' },
-    { country: '馬來西亞', site: '西巴丹', file: 'sipadan.jpg', caption: '' },
-    { country: '泰國', site: '斯米蘭', file: 'similan.jpg', caption: '' },
-    { country: '印尼', site: '班達海', file: 'banda.jpg', caption: '' },
-    { country: '帛琉', site: '德國水道', file: 'palau.jpg', caption: '' },
-    { country: '菲律賓', site: '吐巴塔哈', file: 'tubbataha.jpg', caption: '' },
+    { country: '馬爾地夫', countryEn: 'MALDIVES', site: '四方線', file: 'maldives.jpg', caption: '魟魚和魚群' },
+    { country: '馬來西亞', countryEn: 'MALAYSIA', site: '西巴丹', file: 'sipadan.jpg', caption: '海邊夕陽' },
+    { country: '泰國', countryEn: 'THAILAND', site: '斯米蘭', file: 'similan.jpg', caption: '水下團體合照' },
+    { country: '印尼', countryEn: 'INDONESIA', site: '班達海', file: 'banda.jpg', caption: '一群雙髻鯊和潛水員' },
+    { country: '帛琉', countryEn: 'PALAU', site: '德國水道', file: 'palau.jpg', caption: '由下往上拍的鬼蝠魟' },
+    { country: '菲律賓', countryEn: 'PHILIPPINES', site: '吐巴塔哈', file: 'tubbataha.jpg', caption: '潛水船和海面' },
   ] as DiveSpot[],
   story: {
     title: '馬爾地夫夜潛：差點被洗衣機流捲走',
     body: '剛拿到 OW 證照不久，為了考 AOW，我直接報名了馬爾地夫的潛旅團。一次夜潛時遇上洗衣機強流，差點被捲走；幸好在氣瓶的氣用完之前，教練找到了我，最後平安返回。',
   },
 }
+
+// 首屏大圖要用的潛點（對應 spots 的 file）
+export const featuredSpotFile = 'banda.jpg'
 
 // 自動讀取 diving 資料夾內的照片（支援 webp / jpg / jpeg / png）
 const divingImages = import.meta.glob<string>('../assets/images/diving/*.{webp,jpg,jpeg,png}', {

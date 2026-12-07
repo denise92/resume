@@ -1,2 +1,49 @@
 @import "tailwindcss";
-html { scroll-behavior: smooth; }
+@import "../theme.css";
+
+/* 標題用襯線字（字型在 student/index.html 由 Google Fonts 載入） */
+@theme {
+  --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+/* 區塊上方的英文小標，例如「02 / EXPERIENCE」 */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--color-brand);
+}
+
+/* 列印 / 存成 PDF：白底、隱藏導覽與按鈕、照片與清單項目不跨頁、外部連結印出網址 */
+@media print {
+  @page { size: A4; margin: 12mm; }
+
+  html { scroll-behavior: auto; font-size: 12px; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  [data-print="hide"] { display: none !important; }
+
+  /* 紙張用白底；區塊色塊改成白底，避免頁面邊緣出現色塊邊界 */
+  #top, #top section, #top footer { background: #fff !important; }
+  #top section { padding-top: 20px !important; padding-bottom: 20px !important; }
+  #top main > section:first-child { padding-top: 0 !important; }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    color: var(--color-ink-3);
+    font-size: 10px;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+  .no-print-url::after { content: none !important; }
+  .print-url { display: block !important; }
+
+  .print-avoid, figure, li, article, h2, h3, .section-head { break-inside: avoid; }
+  h2, h3, .section-head { break-after: avoid; }
+
+  /* 動畫與 hover 放大在紙上沒有意義 */
+  * { transition: none !important; }
+  img { transform: none !important; }
+}
