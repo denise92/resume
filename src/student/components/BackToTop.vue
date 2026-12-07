@@ -25,7 +25,8 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
     <button
       v-if="visible"
       type="button"
-      class="group fixed bottom-6 right-6 z-40 flex items-center justify-center rounded-2xl border border-cyan-300/30 bg-cyan-600 p-3.5 text-white shadow-lg shadow-cyan-950/50 transition hover:bg-cyan-500"
+      data-print="hide"
+      class="group fixed bottom-6 right-6 z-40 flex items-center justify-center rounded-2xl bg-brand p-3.5 text-white shadow-lg shadow-brand/30 transition hover:bg-brand-hover active:bg-brand-pressed"
       title="返回頁首"
       aria-label="返回頁首"
       @click="scrollToTop"

@@ -1,2 +1,28 @@
 @import "tailwindcss";
+@import "../theme.css";
+
 html { scroll-behavior: smooth; }
+
+/* 列印 / 存成 PDF：保留淺色背景色塊，隱藏導覽與互動按鈕，避免卡片被分頁切開 */
+@media print {
+  @page { size: A4; margin: 12mm; }
+
+  html { scroll-behavior: auto; font-size: 12px; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  [data-print="hide"] { display: none !important; }
+  .print-url { display: block !important; }
+
+  main { padding-top: 0 !important; }
+  main > section + section { margin-top: 28px !important; }
+
+  /* 紙張用白底，淺綠只留在卡片上，避免頁面邊緣出現色塊邊界 */
+  #top { background: #fff !important; }
+
+  .tile, figure, li, h2, h3, .section-head { break-inside: avoid; }
+  h2, h3, .section-head { break-after: avoid; }
+
+  /* 動畫與 hover 放大在紙上沒有意義 */
+  * { transition: none !important; }
+  img { transform: none !important; }
+}

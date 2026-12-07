@@ -1,126 +1,173 @@
-<!-- src/student/StudentApp.vue：國立空中大學 自我介紹頁 -->
+<!-- src/student/StudentApp.vue：國立空中大學 自我介紹頁（淺綠色系、便當格版型） -->
 <script setup lang="ts">
-import { student, work, study, diving, links, agencies } from './data'
+import { student, work, study, diving, links, agencies, photoSrc, featuredSpotFile } from './data'
 import NavBar from './components/NavBar.vue'
 import SpotGallery from './components/SpotGallery.vue'
+import StudentExperience from './components/StudentExperience.vue'
 import BackToTop from './components/BackToTop.vue'
-// 直接沿用履歷的工作經歷元件，內容只維護一份
-import Experience from '../components/Experience.vue'
 import TodoText from './components/TodoText.vue'
 
 const currentYear = new Date().getFullYear()
+
+// 首屏大圖：取 spots 裡指定的潛點
+const featured = diving.spots.find((s) => s.file === featuredSpotFile)
+const featuredSrc = featured ? photoSrc(featured.file) : undefined
+
+// 開啟瀏覽器列印對話框，可選「另存為 PDF」
+const printPage = () => window.print()
+
+// 列印時在連結下方印出完整網址
+const absUrl = (href: string) => new URL(href, window.location.href).href
 </script>
 
 <template>
-  <!-- 背景由淺到深，往下捲就像往下潛 -->
-  <div id="top" class="min-h-screen bg-gradient-to-b from-sky-950 via-slate-950 to-[#020617] font-sans text-slate-100 selection:bg-cyan-500 selection:text-white">
+  <div id="top" class="min-h-screen bg-page font-sans text-ink selection:bg-brand-soft selection:text-white">
     <NavBar />
 
-    <!-- Hero：姓名、學號、學校 -->
-    <section class="relative flex min-h-[90vh] items-center justify-center overflow-hidden px-6 pb-16 pt-28">
-      <img :src="student.coverImg" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover" />
-      <div class="absolute inset-0 bg-gradient-to-b from-sky-950/60 via-slate-950/70 to-sky-950"></div>
-
-      <div class="relative z-10 flex max-w-3xl flex-col items-center text-center">
-        <img
-          :src="student.profileImg"
-          :alt="student.name"
-          class="mb-6 h-28 w-28 rounded-full border-2 border-cyan-300/60 object-cover shadow-2xl md:h-36 md:w-36"
-        />
-        <p class="mb-3 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-1.5 text-sm text-cyan-200">
-          {{ student.school }} ｜ {{ student.department }}
-        </p>
-        <h1 class="mb-4 text-4xl font-bold tracking-tight md:text-6xl">
-          {{ student.name }}
-          <span class="text-2xl font-normal text-slate-300 md:text-3xl">({{ student.nameEn }})</span>
-        </h1>
-        <p class="mb-8 text-lg text-slate-200 md:text-xl">
-          學號：<TodoText :value="student.studentId" label="學號" />
-        </p>
-        
-      </div>
-    </section>
-
-    <main class="mx-auto max-w-5xl space-y-24 px-6 py-20">
-      <!-- 關於我：工作與學習，簡短帶過 -->
+    <main class="mx-auto max-w-6xl space-y-20 px-4 pb-20 pt-24 sm:px-6">
+      <!-- 首屏便當格：名片、大照片、數字、工作、學習 -->
       <section id="about" class="scroll-mt-24">
-        <h2 class="mb-8 border-l-4 border-cyan-400 pl-4 text-2xl font-bold md:text-3xl">關於我</h2>
-        <div class="grid gap-6 md:grid-cols-2">
-          <div class="rounded-2xl border border-slate-700/70 bg-slate-900/60 p-6">
-            <h3 class="mb-2 font-semibold text-cyan-300">💼 工作：{{ work.title }}</h3>
-            <p class="leading-relaxed text-slate-300">{{ work.summary }}</p>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+          <!-- 名片 -->
+          <div class="tile flex flex-col justify-between gap-6 rounded-3xl border border-line-soft bg-card p-6 sm:col-span-2 sm:p-8 lg:row-span-2">
+            <div class="flex items-center gap-4">
+              <img :src="student.profileImg" :alt="student.name" class="h-20 w-20 rounded-2xl object-cover sm:h-24 sm:w-24" />
+              <div>
+                <p class="text-sm font-medium text-brand">{{ student.school }}</p>
+                <p class="text-sm text-ink-2">{{ student.department }}</p>
+              </div>
+            </div>
+            <div>
+              <h1 class="text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+                {{ student.name }}
+                <span class="text-xl font-normal text-ink-3 sm:text-2xl">{{ student.nameEn }}</span>
+              </h1>
+              <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+                <dt class="text-ink-3">學號</dt>
+                <dd class="font-semibold tracking-wide text-ink"><TodoText :value="student.studentId" label="學號" /></dd>
+                <dt class="text-ink-3">狀態</dt>
+                <dd class="text-ink-2">{{ student.status }}</dd>
+              </dl>
+            </div>
+            <div data-print="hide" class="flex flex-wrap gap-2">
+              <a href="#diving" class="rounded-xl bg-brand px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-hover active:bg-brand-pressed">
+                看我的潛水紀錄
+              </a>
+              <button
+                type="button"
+                class="rounded-xl border border-brand px-4 py-2 text-sm font-medium text-brand transition hover:bg-hover"
+                @click="printPage"
+              >
+                下載 PDF
+              </button>
+            </div>
           </div>
-          <div class="rounded-2xl border border-slate-700/70 bg-slate-900/60 p-6">
-            <h3 class="mb-2 font-semibold text-cyan-300">📚 學習：{{ student.department }}</h3>
-            <p class="leading-relaxed text-slate-300">{{ study.summary }}</p>
-            <p class="mt-2 text-sm text-slate-400">{{ student.status }}</p>
+
+          <!-- 大照片 -->
+          <figure v-if="featuredSrc && featured" class="tile relative min-h-72 overflow-hidden rounded-3xl bg-section sm:col-span-2 lg:row-span-2">
+            <img :src="featuredSrc" :alt="`${featured.country} ${featured.site}`" class="absolute inset-0 h-full w-full object-cover" />
+            <figcaption class="absolute bottom-3 left-3 rounded-lg bg-card/90 px-3 py-1.5 text-sm backdrop-blur-sm">
+              <span class="text-ink-3">{{ featured.country }}</span>
+              <span class="ml-1 font-semibold text-ink">{{ featured.site }}</span>
+            </figcaption>
+          </figure>
+
+          <!-- 數字：證照數、潛點數（由資料計算） -->
+          <a href="#diving" class="tile flex flex-col justify-between rounded-3xl bg-accent p-6 text-ink transition hover:brightness-105">
+            <span class="text-sm font-medium">潛水證照</span>
+            <span><span class="text-5xl font-bold">{{ diving.certs.length }}</span><span class="ml-1 text-lg">張</span></span>
+          </a>
+          <a href="#spots" class="tile flex flex-col justify-between rounded-3xl bg-section p-6 text-brand-pressed transition hover:bg-hover">
+            <span class="text-sm font-medium">去過的潛點</span>
+            <span><span class="text-5xl font-bold">{{ diving.spots.length }}</span><span class="ml-1 text-lg">個</span></span>
+          </a>
+
+          <!-- 學習 -->
+          <div class="tile rounded-3xl border border-line-soft bg-card p-6 sm:col-span-2">
+            <p class="text-sm font-medium text-brand">學習</p>
+            <p class="mt-2 leading-relaxed text-ink-2">{{ study.summary }}</p>
           </div>
+
+          <!-- 工作 -->
+          <div class="tile rounded-3xl border border-line-soft bg-card p-6 sm:col-span-2">
+            <p class="text-sm font-medium text-brand">工作｜{{ work.title }}</p>
+            <p class="mt-2 leading-relaxed text-ink-2">{{ work.summary }}</p>
+          </div>
+
+          <!-- 潛水一句話 -->
+          <blockquote class="tile flex items-center rounded-3xl bg-brand p-6 text-lg leading-relaxed text-white sm:col-span-2">
+            {{ diving.intro }}
+          </blockquote>
         </div>
       </section>
 
-      <!-- 工作經歷：與履歷共用同一個元件；去掉它自帶的背景與留白，融入這頁的版面 -->
-      <Experience id="experience" class="scroll-mt-24 border-0! bg-transparent! px-0! py-0!" />
+      <!-- 工作經歷 -->
+      <section id="experience" class="scroll-mt-24">
+        <header class="section-head mb-6">
+          <p class="text-sm font-semibold tracking-widest text-brand">EXPERIENCE</p>
+          <h2 class="mt-1 text-3xl font-bold text-ink">工作經歷</h2>
+        </header>
+        <StudentExperience />
+      </section>
 
-      <!-- 潛水：主要篇幅 -->
+      <!-- 潛水興趣 -->
       <section id="diving" class="scroll-mt-24">
-        <h2 class="mb-4 border-l-4 border-cyan-400 pl-4 text-2xl font-bold md:text-3xl">潛水興趣</h2>
-        <p class="mb-8 max-w-3xl text-lg leading-relaxed text-slate-300">{{ diving.intro }}</p>
+        <header class="section-head mb-6">
+          <p class="text-sm font-semibold tracking-widest text-brand">DIVING</p>
+          <h2 class="mt-1 text-3xl font-bold text-ink">潛水興趣</h2>
+        </header>
 
-        <h3 class="mb-4 text-xl font-semibold text-white">潛水證照</h3>
-        <div class="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div
-            v-for="cert in diving.certs"
-            :key="cert.agency + cert.name"
-            class="rounded-2xl border border-cyan-900/60 bg-cyan-950/30 p-5"
-          >
-            <div class="mb-3 flex items-center justify-between">
-              <span
-                class="rounded-md border px-2.5 py-0.5 text-xs font-bold tracking-widest"
-                :class="agencies[cert.agency].badge"
-                :title="agencies[cert.agency].full"
-              >{{ cert.agency }}</span>
-              <span class="text-xl" aria-hidden="true">🤿</span>
-            </div>
-            <p class="font-bold text-white">{{ cert.name }}</p>
-            <p class="text-sm text-cyan-300">{{ cert.level }}</p>
+        <h3 class="mb-3 text-lg font-semibold text-ink">潛水證照</h3>
+        <div class="mb-10 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+          <div v-for="cert in diving.certs" :key="cert.agency + cert.name" class="tile rounded-2xl border border-line-soft bg-card p-5">
+            <span
+              class="inline-block rounded-md border px-2 py-0.5 text-xs font-bold tracking-widest"
+              :class="agencies[cert.agency].badge"
+              :title="agencies[cert.agency].full"
+            >{{ cert.agency }}</span>
+            <p class="mt-3 font-bold text-ink">{{ cert.name }}</p>
+            <p class="text-sm text-ink-3">{{ cert.level }}</p>
           </div>
         </div>
 
-        <h3 id="spots" class="mb-4 scroll-mt-24 text-xl font-semibold text-white">去過的潛點</h3>
-        <div class="mb-10">
-          <SpotGallery :spots="diving.spots" />
-        </div>
-
-        <h3 class="mb-4 text-xl font-semibold text-white">印象最深的一次潛水</h3>
-        <div class="max-w-3xl rounded-2xl border-l-4 border-amber-400/70 bg-slate-900/60 p-6">
-          <p class="mb-2 font-semibold text-amber-200">🌊 {{ diving.story.title }}</p>
-          <p class="leading-relaxed text-slate-300">{{ diving.story.body }}</p>
-        </div>
+        <h3 id="spots" class="mb-3 scroll-mt-24 text-lg font-semibold text-ink">去過的潛點</h3>
+        <SpotGallery :spots="diving.spots">
+          <!-- 潛水故事：接在照片後面，填滿最後一排 -->
+          <div class="tile col-span-2 flex flex-col justify-center rounded-2xl border border-line-soft bg-warning-bg p-5 lg:col-span-3">
+            <p class="text-sm font-medium text-ink-3">印象最深的一次潛水</p>
+            <p class="mt-1 font-bold text-ink">{{ diving.story.title }}</p>
+            <p class="mt-2 text-sm leading-relaxed text-ink-2">{{ diving.story.body }}</p>
+          </div>
+        </SpotGallery>
       </section>
 
       <!-- 相關連結 -->
       <section id="links" class="scroll-mt-24">
-        <h2 class="mb-8 border-l-4 border-cyan-400 pl-4 text-2xl font-bold md:text-3xl">相關連結</h2>
-        <div class="grid gap-4 sm:grid-cols-2">
+        <header class="section-head mb-6">
+          <p class="text-sm font-semibold tracking-widest text-brand">LINKS</p>
+          <h2 class="mt-1 text-3xl font-bold text-ink">相關連結</h2>
+        </header>
+        <div class="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           <a
             v-for="link in links"
             :key="link.href"
             :href="link.href"
             :target="link.external ? '_blank' : undefined"
             :rel="link.external ? 'noopener noreferrer' : undefined"
-            class="group flex items-center justify-between rounded-2xl border border-slate-700/70 bg-slate-900/60 p-5 transition hover:border-cyan-400/60 hover:bg-slate-900"
+            class="tile group flex flex-col justify-between gap-6 rounded-2xl border border-line-soft bg-card p-5 transition hover:border-brand-soft hover:bg-hover"
           >
+            <span class="text-xl text-ink-3 transition group-hover:text-brand" aria-hidden="true">{{ link.external ? '↗' : '→' }}</span>
             <span>
-              <span class="block font-semibold text-white group-hover:text-cyan-300">{{ link.label }}</span>
-              <span class="block text-sm text-slate-400">{{ link.desc }}</span>
+              <span class="block font-semibold text-ink group-hover:text-brand">{{ link.label }}</span>
+              <span class="block text-sm text-ink-3">{{ link.desc }}</span>
+              <span class="print-url hidden break-all text-xs text-ink-3">{{ absUrl(link.href) }}</span>
             </span>
-            <span class="text-xl text-slate-500 group-hover:text-cyan-300">{{ link.external ? '↗' : '→' }}</span>
           </a>
         </div>
       </section>
     </main>
 
-    <footer class="border-t border-slate-900 py-8 text-center text-xs text-slate-500">
+    <footer class="border-t border-line-soft py-8 text-center text-xs text-ink-3">
       <p>© {{ currentYear }} {{ student.name }}｜{{ student.school }} {{ student.department }}</p>
     </footer>
 

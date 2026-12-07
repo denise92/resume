@@ -33,8 +33,8 @@ export type LinkItem = { label: string; desc: string; href: string; external: bo
 
 // 證照機構以文字徽章呈現（非會員不得使用 PADI 等機構的官方 logo）
 export const agencies = {
-  PADI: { full: 'Professional Association of Diving Instructors', badge: 'bg-sky-500/15 text-sky-300 border-sky-400/40' },
-  ADIP: { full: 'Association Des Instructeurs de Plongée', badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/40' },
+  PADI: { full: 'Professional Association of Diving Instructors', badge: 'bg-info-bg text-info-ink border-info/50' },
+  ADIP: { full: 'Association Des Instructeurs de Plongée', badge: 'bg-success-bg text-brand-pressed border-brand-soft/60' },
 } as const
 
 export const diving = {
@@ -58,6 +58,9 @@ export const diving = {
     body: '剛拿到 OW 證照不久，為了考 AOW，我直接報名了馬爾地夫的潛旅團。一次夜潛時遇上洗衣機強流，差點被捲走；幸好在氣瓶的氣用完之前，教練找到了我，最後平安返回。',
   },
 }
+
+// 首屏大圖要用的潛點（對應 spots 的 file）
+export const featuredSpotFile = 'banda.jpg'
 
 // 自動讀取 diving 資料夾內的照片（支援 webp / jpg / jpeg / png）
 const divingImages = import.meta.glob<string>('../assets/images/diving/*.{webp,jpg,jpeg,png}', {
