@@ -220,16 +220,30 @@ const pad = (n: number) => String(n).padStart(2, '0')
               <p class="text-[10px] font-bold tracking-[0.2em] text-brand">CERTIFICATIONS</p>
               <h3 class="font-serif text-base font-semibold text-ink">潛水證照</h3>
               <ul class="space-y-1.5 text-xs">
-                <li v-for="cert in diving.certs" :key="cert.agency + cert.name" class="flex items-baseline gap-2">
-                  <span
-                    class="shrink-0 rounded-sm border px-1 py-px text-[9px] font-bold tracking-widest"
-                    :class="agencies[cert.agency].badge"
-                    :title="agencies[cert.agency].full"
-                  >{{ cert.agency }}</span>
-                  <span class="min-w-0">
-                    <span class="block font-semibold text-ink">{{ cert.name }}</span>
-                    <span class="block text-[11px] text-ink-3 max-sm:hidden">{{ cert.level }}</span>
-                  </span>
+                <li v-for="cert in diving.certs" :key="cert.agency + cert.name">
+                  <!-- 手機格子窄：徽章接著名稱排成一段，徽章和第一個字不拆開 -->
+                  <p class="font-semibold leading-5 text-ink sm:hidden">
+                    <span class="whitespace-nowrap"
+                      ><span
+                        class="mr-1.5 inline-block rounded-sm border px-1 py-px align-[1px] text-[9px] font-bold leading-normal tracking-widest"
+                        :class="agencies[cert.agency].badge"
+                        :title="agencies[cert.agency].full"
+                      >{{ cert.agency }}</span
+                      >{{ cert.name.split(' ')[0] }}</span
+                    >{{ cert.name.includes(' ') ? ' ' + cert.name.split(' ').slice(1).join(' ') : '' }}
+                  </p>
+                  <!-- sm 以上：徽章與名稱左右兩欄，名稱下方加等級 -->
+                  <div class="flex items-baseline gap-2 max-sm:hidden">
+                    <span
+                      class="shrink-0 rounded-sm border px-1 py-px text-[9px] font-bold tracking-widest"
+                      :class="agencies[cert.agency].badge"
+                      :title="agencies[cert.agency].full"
+                    >{{ cert.agency }}</span>
+                    <span class="min-w-0">
+                      <span class="block font-semibold text-ink">{{ cert.name }}</span>
+                      <span class="block text-[11px] text-ink-3">{{ cert.level }}</span>
+                    </span>
+                  </div>
                 </li>
               </ul>
             </div>
