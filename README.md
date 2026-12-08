@@ -37,6 +37,7 @@
 
 -   版型：淺綠色系「雜誌編輯式」（標題用 Noto Serif TC，在 `student/index.html` 載入），配色定義在 `src/theme.css`（Tailwind `@theme`，例如 `bg-brand`、`text-ink`、`bg-page`），之後履歷頁也會改用同一套
 -   「工作經歷」的資料在 `src/data/experience.ts`，履歷頁與空大頁共用；改這個檔案，兩個頁面會同時更新。網站預覽的說明沒有另外寫時，會沿用該段經歷的 `summary`，所以頁面文字和預覽說明不會不一致
+-   「個人專案」（空大學習助手平台）的介紹、功能與技術標籤在 `src/data/nouHelper.ts`，履歷頁與空大頁共用；網站截圖是 `src/assets/images/nou-helper.webp`
 -   右上角與首屏的「下載 PDF」會開啟瀏覽器列印視窗，選「另存為 PDF」即可；列印樣式在 `src/student/student.css` 的 `@media print`
 
 -   入口：`student/index.html`，程式在 `src/student/`

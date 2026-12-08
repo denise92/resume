@@ -5,6 +5,7 @@ import { student } from '../data'
 const isMenuOpen = ref(false)
 const navItems = [
   { href: '#about', label: '關於我' },
+  { href: '#project', label: '個人專案' },
   { href: '#experience', label: '工作經歷' },
   { href: '#diving', label: '潛水興趣' },
   { href: '#links', label: '相關連結' },
@@ -25,7 +26,7 @@ const printPage = () => {
         <span class="text-[10px] font-semibold tracking-[0.2em] text-brand">{{ student.nameEn.toUpperCase() }}</span>
       </a>
 
-      <nav class="hidden items-center gap-8 text-[13px] font-medium text-ink-2 md:flex">
+      <nav class="hidden items-center gap-7 text-[13px] font-medium text-ink-2 lg:flex">
         <a v-for="item in navItems" :key="item.href" :href="item.href" class="transition hover:text-brand">
           {{ item.label }}
         </a>
@@ -40,7 +41,7 @@ const printPage = () => {
 
       <button
         type="button"
-        class="p-2 text-ink-2 hover:text-ink md:hidden"
+        class="p-2 text-ink-2 hover:text-ink lg:hidden"
         :aria-expanded="isMenuOpen"
         aria-label="開啟選單"
         @click="isMenuOpen = !isMenuOpen"
@@ -49,7 +50,7 @@ const printPage = () => {
       </button>
     </div>
 
-    <div v-if="isMenuOpen" class="border-t border-line-soft bg-card px-5 py-2 text-sm md:hidden">
+    <div v-if="isMenuOpen" class="border-t border-line-soft bg-card px-5 py-2 text-sm lg:hidden">
       <a
         v-for="item in navItems"
         :key="item.href"
