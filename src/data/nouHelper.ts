@@ -27,7 +27,7 @@ export const nouHelper = {
   ],
   // 登入與安裝方式：履歷頁接成一段顯示，空大頁拆成兩格
   extras: [
-    { label: '登入方式', text: '支援 LINE / email 登入。' },
+    { label: '登入方式', text: '支援 LINE 登入，或用 email 收 OTP 驗證碼登入。' },
     {
       label: '加入主畫面（PWA）',
       text: '網站採用 PWA（Progressive Web App）技術，可以加到手機主畫面，像 App 一樣開啟使用（非原生 iOS / Android App）。',
