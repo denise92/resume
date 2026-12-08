@@ -1,5 +1,5 @@
 <!-- 空大頁的工作經歷：時間軸，近期詳列、早期濃縮。
-     資料與履歷共用 src/data/experience.ts，這裡讀精簡版 brief / briefBullets -->
+     資料與履歷共用 src/data/experience.ts，這裡讀精簡版 brief -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { jobs, type Job } from '../../data/experience'
@@ -48,13 +48,6 @@ const groups = computed(() => [
             <p class="mt-1 text-xs text-ink-3 sm:mt-0">{{ job.title }}</p>
             <h3 class="mt-1 font-serif text-lg font-semibold text-ink md:text-xl">{{ job.company }}</h3>
             <p class="mt-3 text-sm leading-7 text-ink-2">{{ job.brief }}</p>
-
-            <dl v-if="job.briefBullets" class="mt-4 grid gap-x-8 gap-y-3 bg-card p-5 sm:grid-cols-2">
-              <div v-for="b in job.briefBullets" :key="b.label">
-                <dt class="text-xs font-semibold text-brand">{{ b.label }}</dt>
-                <dd class="mt-1 text-xs leading-6 text-ink-2">{{ b.text }}</dd>
-              </div>
-            </dl>
 
             <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
               <template v-for="site in job.sites" :key="site.name">
