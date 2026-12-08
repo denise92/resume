@@ -15,8 +15,6 @@ const currentYear = new Date().getFullYear()
 const [introLead, ...introRest] = diving.intro.split(/(?<=。)/)
 const introHighlight = introRest.join('')
 
-// 學員人數：從介紹文字取出，避免兩處數字不一致
-const learnerCount = nouHelper.intro.match(/(\d+)\s*位學員/)?.[1]
 
 // 列印時在站內連結下方印出完整網址（外部連結由 CSS 自動印出）
 const absUrl = (href: string) => new URL(href, window.location.href).href
@@ -107,23 +105,21 @@ const pad = (n: number) => String(n).padStart(2, '0')
               </div>
               <p class="mt-6 text-sm leading-8 text-ink-2">{{ nouHelper.intro }}</p>
 
-              <div class="mt-6 flex flex-wrap items-stretch gap-4">
-                <div class="flex bg-accent text-ink">
-                  <p v-if="learnerCount" class="px-5 py-3">
-                    <span class="font-serif text-4xl font-semibold">{{ learnerCount }}</span>
-                    <span class="ml-1 text-sm">位學員</span>
-                  </p>
-                  <p class="border-l border-ink/15 px-5 py-3">
-                    <span class="font-serif text-4xl font-semibold">{{ nouHelper.features.length }}</span>
-                    <span class="ml-1 text-sm">項功能</span>
-                  </p>
+              <!-- 使用技術 -->
+              <div class="mt-6 border-t border-line-soft pt-5">
+                <p class="text-[10px] font-bold tracking-[0.2em] text-brand">TECH STACK</p>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  <span v-for="tag in nouHelper.tags" :key="tag" class="rounded-sm bg-section px-2.5 py-1 text-xs font-medium text-brand-hover">{{ tag }}</span>
                 </div>
+              </div>
+
+              <div class="mt-6">
                 <a
                   :href="nouHelper.url"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-print="hide"
-                  class="flex items-center rounded-md bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed"
+                  class="inline-flex items-center rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed"
                 >前往網站 ↗&#xFE0E;</a>
               </div>
             </div>
@@ -156,13 +152,10 @@ const pad = (n: number) => String(n).padStart(2, '0')
               <p class="text-xs font-semibold text-brand">{{ pad(i + 1) }} / {{ f.label }}</p>
               <p class="mt-1.5 text-sm leading-7 text-ink-2">{{ f.text }}</p>
             </li>
-            <!-- 登入與 PWA 說明、技術標籤：接在功能後面，補滿最後一排 -->
+            <!-- 登入與 PWA 說明：接在功能後面，補滿最後一排 -->
             <li class="border-b border-line-soft py-5 lg:col-span-2">
-              <p class="text-xs font-semibold text-brand">登入與技術</p>
+              <p class="text-xs font-semibold text-brand">登入與安裝</p>
               <p class="mt-1.5 text-sm leading-7 text-ink-2">{{ nouHelper.note }}</p>
-              <div class="mt-3 flex flex-wrap gap-1.5">
-                <span v-for="tag in nouHelper.tags" :key="tag" class="rounded-sm bg-section px-2.5 py-1 text-[11px] font-medium text-brand-hover">{{ tag }}</span>
-              </div>
             </li>
           </ol>
         </div>
