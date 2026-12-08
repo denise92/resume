@@ -156,12 +156,15 @@ const pad = (n: number) => String(n).padStart(2, '0')
               <p class="text-xs font-semibold text-brand">{{ pad(i + 1) }} / {{ f.label }}</p>
               <p class="mt-1.5 text-sm leading-7 text-ink-2">{{ f.text }}</p>
             </li>
+            <!-- 登入與 PWA 說明、技術標籤：接在功能後面，補滿最後一排 -->
+            <li class="border-b border-line-soft py-5 lg:col-span-2">
+              <p class="text-xs font-semibold text-brand">登入與技術</p>
+              <p class="mt-1.5 text-sm leading-7 text-ink-2">{{ nouHelper.note }}</p>
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                <span v-for="tag in nouHelper.tags" :key="tag" class="rounded-sm bg-section px-2.5 py-1 text-[11px] font-medium text-brand-hover">{{ tag }}</span>
+              </div>
+            </li>
           </ol>
-
-          <p class="mt-6 text-xs leading-6 text-ink-3">{{ nouHelper.note }}</p>
-          <div class="mt-4 flex flex-wrap gap-1.5">
-            <span v-for="tag in nouHelper.tags" :key="tag" class="rounded-sm bg-section px-2.5 py-1 text-[11px] font-medium text-brand-hover">{{ tag }}</span>
-          </div>
         </div>
       </section>
 
