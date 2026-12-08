@@ -93,6 +93,23 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   100% { transform: translate(0, -72vh) scale(1.15); opacity: 0; }
 }
 
+/* 打字機效果（TypeText.vue）：未出現的字透明但佔位；游標掛在字的右側（或第一個字左側） */
+.tw-char { position: relative; }
+.tw-pending { opacity: 0; }
+.tw-caret::after {
+  content: "";
+  position: absolute;
+  top: 12%;
+  bottom: 12%;
+  right: -2px;
+  width: 2px;
+  background: var(--color-brand);
+  animation: caret-blink 0.9s steps(1) infinite;
+}
+.tw-caret-start::after { right: auto; left: -2px; }
+.tw-caret-solid::after { animation: none; }
+@keyframes caret-blink { 50% { opacity: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rise, .glow, .sway { animation: none; }
@@ -131,5 +148,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   * { transition: none !important; animation: none !important; }
   .reveal { opacity: 1 !important; }
   .reveal .tl-line, .reveal .tl-dot { scale: 1 !important; }
+  .tw-pending { opacity: 1 !important; }
+  .tw-caret::after { display: none !important; }
   img { transform: none !important; }
 }

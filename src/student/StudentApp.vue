@@ -9,6 +9,7 @@ import StudentExperience from './components/StudentExperience.vue'
 import BackToTop from './components/BackToTop.vue'
 import TodoText from './components/TodoText.vue'
 import { vReveal } from './reveal'
+import TypeText from './components/TypeText.vue'
 
 const currentYear = new Date().getFullYear()
 
@@ -61,13 +62,14 @@ const pad = (n: number) => String(n).padStart(2, '0')
         <!-- 左右等高：左欄姓名靠上、學校學號靠下，和右邊照片上下對齊 -->
         <div class="relative mx-auto grid max-w-6xl gap-10 px-5 sm:grid-cols-[1.15fr_0.85fr] md:gap-20 md:px-8">
           <div class="flex flex-col">
-            <p class="eyebrow rise">HELLO, I'M {{ student.nameEn.toUpperCase() }}</p>
-            <h1 class="rise mt-5 font-serif [--d:120ms] text-6xl font-semibold leading-tight tracking-wide text-ink md:text-7xl">
+            <!-- 打字機效果打出招呼語，打完姓名等內容才依序浮現 -->
+            <p class="eyebrow"><TypeText :segments="[{ text: `HELLO, I'M ${student.nameEn.toUpperCase()}` }]" :speed="65" :delay="250" /></p>
+            <h1 class="rise mt-5 font-serif [--d:1150ms] text-6xl font-semibold leading-tight tracking-wide text-ink md:text-7xl">
               {{ student.name }}
               <span class="mt-2 block text-2xl font-medium text-brand md:text-3xl">{{ student.nameEn }}</span>
             </h1>
 
-            <dl class="rise mt-8 grid grid-cols-[auto_1fr] [--d:320ms] gap-x-5 gap-y-2 border-t border-line pt-6 text-sm sm:mt-auto">
+            <dl class="rise mt-8 grid grid-cols-[auto_1fr] [--d:1400ms] gap-x-5 gap-y-2 border-t border-line pt-6 text-sm sm:mt-auto">
               <dt class="text-ink-3">學校</dt>
               <dd class="text-ink">{{ student.school }} {{ student.department }}</dd>
               <dt class="text-ink-3">學號</dt>
@@ -75,7 +77,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
             </dl>
           </div>
 
-          <div class="rise [--d:220ms]">
+          <div class="rise [--d:1250ms]">
             <img
               :src="student.profileImg"
               :alt="`${student.name}的潛水照`"
@@ -240,8 +242,9 @@ const pad = (n: number) => String(n).padStart(2, '0')
             <p class="eyebrow">04 / DIVING</p>
             <h2 class="mt-2 font-serif text-3xl font-semibold tracking-wide text-ink md:text-4xl">潛水興趣</h2>
           </header>
-          <p v-reveal="1" class="section-head mb-10 max-w-3xl font-serif text-lg leading-relaxed text-ink md:text-xl md:leading-relaxed">
-            {{ introLead }}<span class="text-brand">{{ introHighlight }}</span>
+          <!-- 引言用打字機效果，捲到這裡才開始打 -->
+          <p class="section-head mb-10 max-w-3xl font-serif text-lg leading-relaxed text-ink md:text-xl md:leading-relaxed">
+            <TypeText :segments="[{ text: introLead }, { text: introHighlight, class: 'text-brand' }]" :speed="38" trigger="view" />
           </p>
 
           <SpotGallery :spots="diving.spots" :featured-file="featuredSpotFile">
