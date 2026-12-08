@@ -31,6 +31,9 @@ export type Job = {
   tone: 'latest' | 'recent' | 'early' | 'earliest' // 時間軸圓點的深淺
   summary: string
   bullets?: { label: string; text: string }[]
+  // 空大自我介紹頁用的精簡版（只刪減、不新增事實）；履歷頁仍用 summary / bullets
+  brief: string
+  briefBullets?: { label: string; text: string }[]
   sites: JobSite[]
   tags: JobTag[]
 }
@@ -45,6 +48,14 @@ export const jobs: Job[] = [
     end: '2026/12', // 2026/12/11 離職
     duration: '10年9個月',
     tone: 'latest',
+    brief:
+      '以 Python（FastAPI）、PostgreSQL 與 Docker 重寫電子發票、物流與廣告數據系統，延續先前在 a.m.z 以 PHP 建置第一代的經驗，改善背景排程與失敗重試、對帳自動化，以及新增物流商的擴充性。',
+    briefBullets: [
+      { label: '電子發票', text: '平均每天自動開立 100 張以上，失敗時自動重試並通知，月底自動產出對帳報表。' },
+      { label: '物流', text: '串接 7-11、全家等四大超商與黑貓、新竹等 6 家宅配，共 10 家物流商，同步出貨並追蹤配送狀態。' },
+      { label: '廣告', text: '以 OAuth 串接 Meta / Google Ads API，統一管理旗下粉絲專頁與廣告帳號，每日拉回成效數據並產出營運報表。' },
+      { label: '全程負責', text: '從需求訪談、設計、開發到上線與維運。' },
+    ],
     summary:
       '以 Python（FastAPI）+ PostgreSQL + Docker 重寫電子發票、物流與廣告數據系統。延續我在 a.m.z 以 PHP 建置第一代的經驗，這次改善了背景排程與失敗重試、對帳自動化，以及新增物流商的擴充性。',
     bullets: [
@@ -73,6 +84,7 @@ export const jobs: Job[] = [
     end: '2016/03',
     duration: '7個月',
     tone: 'recent',
+    brief: '負責手機遊戲後端維運、版本更新與第三方 API 串接，包含《召喚圖板》《五四三國誌》《龍族撲克》等遊戲。',
     summary:
       '負責手機遊戲後端維運與版本更新，包含《召喚圖板》《五四三國誌》《龍族撲克》等，處理第三方 API 串接。使用 PHP（Zend Framework、Laravel、Lumen）。',
     sites: [{ name: '遊戲橘子', url: 'https://tw.beanfun.com/', image: imgBeanfun, modalTitle: '遊戲橘子股份有限公司：遊戲橘子' }],
@@ -85,6 +97,8 @@ export const jobs: Job[] = [
     end: '2015/08',
     duration: '1年1個月',
     tone: 'recent',
+    brief:
+      '負責 a.m.z 亞瑪勁線上購物的全端開發與主機維運，以 PHP + MySQL 建置第一代電子發票、物流出貨與貨態追蹤、廣告數據整合系統，並支援雙 11 等大型檔期。',
     summary:
       '負責 a.m.z 亞瑪勁線上購物的全端開發與主機維運。以 PHP + MySQL 負責建置第一代電子發票自動開立、物流出貨與貨態追蹤、廣告數據整合系統，串接電商營運所需的金流、物流與發票流程，並支援雙 11 等大型檔期。',
     sites: [
@@ -99,6 +113,7 @@ export const jobs: Job[] = [
     end: '2014/07',
     duration: '1年',
     tone: 'early',
+    brief: '在家接案，為客戶建置中小型網站。',
     summary: '在家接案，為客戶建置中小型網站。',
     sites: [
       {
@@ -123,6 +138,7 @@ export const jobs: Job[] = [
     end: '2013/07',
     duration: '8個月',
     tone: 'early',
+    brief: '負責遊戲點數商城 1758play 的 PHP 開發、前端頁面與 Linux 主機維護。',
     summary: '負責遊戲點數商城 1758play 的 PHP 開發（MVC、Smarty）與前端頁面，並維護 Linux 主機。',
     sites: [
       {
@@ -142,6 +158,7 @@ export const jobs: Job[] = [
     end: '2012/11',
     duration: '1年2個月',
     tone: 'early',
+    brief: '負責跨國購物商城「荷包網」的 PHP 開發與維運，處理 PostgreSQL 查詢效能調整與 Discuz 社群模組。',
     summary: '負責跨國購物商城「荷包網」的 PHP 開發與維運，處理 PostgreSQL 查詢效能調整與 Discuz 社群模組。',
     sites: [
       {
@@ -161,6 +178,7 @@ export const jobs: Job[] = [
     end: '2011/10',
     duration: '10個月',
     tone: 'early',
+    brief: '負責「每日一物」團購網站的 PHP 開發與主機維運，調整資料庫查詢與前端效能，撐住每日特賣開檔的尖峰流量。',
     summary:
       '負責「每日一物」團購網站的 PHP 開發與主機維運。每日特賣開檔時流量集中，負責資料庫查詢與前端效能調整，讓網站撐住尖峰。',
     sites: [{ name: '瘋狂賣客團購網', url: 'http://crazymike.tw/', image: imgCrazyMike, modalTitle: '地壹創媒：瘋狂賣客 (CrazyMike)' }],
@@ -173,6 +191,7 @@ export const jobs: Job[] = [
     end: '2010/12',
     duration: '5年10個月',
     tone: 'earliest',
+    brief: '負責「Qbooks 日文雜誌 MOOK 網路書店」的程式開發，以及公司內部 IT：LAMP 環境、DNS 與郵件伺服器、網路安全與資料庫管理。',
     summary:
       '負責「Qbooks 日文雜誌 MOOK 網路書店」的程式開發，以及公司內部 IT：架設 LAMP 環境、DNS 與郵件伺服器，並負責網路安全與資料庫管理。',
     sites: [
