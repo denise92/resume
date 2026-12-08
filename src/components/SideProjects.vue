@@ -71,7 +71,7 @@ import { nouHelper } from '../data/nouHelper'
           <ul class="list-disc list-inside text-slate-300 text-sm mb-6 space-y-1.5 leading-relaxed">
             <li v-for="f in nouHelper.features" :key="f.label"><strong class="text-white">{{ f.label }}</strong>：{{ f.text }}</li>
           </ul>
-          <p class="text-slate-400 text-sm mb-6">{{ nouHelper.note }}</p>
+          <p class="text-slate-400 text-sm mb-6">{{ nouHelper.extras.map((e) => e.text).join('') }}</p>
           <div class="flex flex-wrap gap-2 text-xs">
             <span v-for="tag in nouHelper.tags" :key="tag" class="bg-slate-900 px-3 py-1.5 rounded-lg text-slate-300 border border-slate-700">{{ tag }}</span>
           </div>
