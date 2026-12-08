@@ -77,17 +77,20 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 .bubble {
   position: absolute;
   border-radius: 9999px;
-  border: 1px solid rgb(129 180 106 / 0.45);
-  background: radial-gradient(circle at 30% 30%, rgb(255 255 255 / 0.8), rgb(129 180 106 / 0.12));
+  border: 1.5px solid rgb(93 127 65 / 0.5);
+  background: radial-gradient(circle at 32% 30%, rgb(255 255 255 / 0.95) 0 18%, rgb(129 180 106 / 0.28) 60%, rgb(129 180 106 / 0.12));
+  box-shadow: inset -2px -2px 4px rgb(93 127 65 / 0.18);
   pointer-events: none;
-  animation: bubble var(--dur, 14s) linear var(--delay, 0s) infinite;
+  animation: bubble var(--dur, 9s) ease-in var(--delay, 0s) infinite;
 }
+/* 往上浮約 70% 畫面高，途中左右輕晃、慢慢變大，到頂端淡出 */
 @keyframes bubble {
-  0% { transform: translate(0, 0); opacity: 0; }
-  10% { opacity: 0.9; }
-  50% { transform: translate(12px, -20vh); }
-  90% { opacity: 0.6; }
-  100% { transform: translate(-6px, -40vh); opacity: 0; }
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  8% { opacity: 1; }
+  25% { transform: translate(10px, -18vh) scale(0.8); }
+  50% { transform: translate(-8px, -36vh) scale(0.95); }
+  75% { transform: translate(9px, -54vh) scale(1.05); opacity: 0.9; }
+  100% { transform: translate(0, -72vh) scale(1.15); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

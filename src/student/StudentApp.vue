@@ -17,16 +17,29 @@ const [introLead, ...introRest] = diving.intro.split(/(?<=。)/)
 const introHighlight = introRest.join('')
 
 
-// 潛水區背景氣泡：起點位置、大小、上浮時間、起始延遲（純裝飾；後三顆手機不顯示）
-const bubbles = [
-  { left: '6%', bottom: '8%', size: 10, dur: 16, delay: 0 },
-  { left: '22%', bottom: '55%', size: 6, dur: 12, delay: 4 },
-  { left: '46%', bottom: '72%', size: 9, dur: 15, delay: 2 },
-  { left: '88%', bottom: '40%', size: 8, dur: 14, delay: 6 },
-  { left: '64%', bottom: '20%', size: 12, dur: 17, delay: 9 },
-  { left: '94%', bottom: '78%', size: 7, dur: 13, delay: 1 },
-  { left: '3%', bottom: '62%', size: 11, dur: 19, delay: 11 },
+// 潛水區背景氣泡（純裝飾）：6 個出氣點，每點 3 顆接連往上冒、左右輕晃，持續循環。
+// 延遲用負數，頁面一打開氣泡就已經在半路上，不用等。手機只顯示前 4 個出氣點。
+const bubbleVents = [
+  { left: '4%', bottom: '4%' },
+  { left: '82%', bottom: '58%' },
+  { left: '30%', bottom: '28%' },
+  { left: '94%', bottom: '10%' },
+  { left: '56%', bottom: '76%' },
+  { left: '14%', bottom: '52%' },
 ]
+const bubbles = bubbleVents.flatMap((vent, v) =>
+  [0, 1, 2].map((k) => {
+    const dur = 7 + ((v + k) % 4) * 1.5
+    return {
+      left: `calc(${vent.left} + ${(k - 1) * 12}px)`,
+      bottom: vent.bottom,
+      size: [16, 10, 22, 12][(v + k) % 4],
+      dur,
+      delay: -((k * dur) / 3 + v * 0.7),
+      mobile: v < 4,
+    }
+  }),
+)
 
 // 列印時在站內連結下方印出完整網址（外部連結由 CSS 自動印出）
 const absUrl = (href: string) => new URL(href, window.location.href).href
@@ -212,13 +225,13 @@ const pad = (n: number) => String(n).padStart(2, '0')
           <path d="M40 250c40-16 90-20 140-8s100 34 160 20" />
           <path d="M20 280c50-18 110-22 170-8s110 30 190 16" />
         </svg>
-        <!-- 裝飾：由下往上浮的氣泡，列印時隱藏 -->
-        <div class="decor pointer-events-none absolute inset-0" aria-hidden="true">
+        <!-- 裝飾：由下往上浮的氣泡，疊在內容上層（從照片前面飄過、不擋點擊），列印時隱藏 -->
+        <div class="decor pointer-events-none absolute inset-0 z-10" aria-hidden="true">
           <span
             v-for="(b, i) in bubbles"
             :key="i"
             class="bubble"
-            :class="{ 'max-sm:hidden': i >= 4 }"
+            :class="{ 'max-sm:hidden': !b.mobile }"
             :style="{ left: b.left, bottom: b.bottom, width: `${b.size}px`, height: `${b.size}px`, '--dur': `${b.dur}s`, '--delay': `${b.delay}s` }"
           ></span>
         </div>
