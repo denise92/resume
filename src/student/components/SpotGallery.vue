@@ -1,4 +1,4 @@
-<!-- 潛點照片：指定的潛點放大當主視覺（旁邊放 aside 插槽），其他潛點排成照片網格，保留照片原本比例。
+<!-- 潛點照片：指定的潛點放大當主視覺（旁邊放 aside 插槽），其他潛點排成 4:3 照片網格，最後可接額外格子（預設插槽）。
      點照片放大，可用方向鍵切換、Esc 關閉；照片檔不存在時顯示佔位框 -->
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
@@ -51,14 +51,13 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
         <img
           :src="featured.src"
           :alt="`${featured.country} ${featured.site}${featured.caption ? '：' + featured.caption : ''}`"
-          class="aspect-square w-full object-cover transition duration-500 group-hover:scale-[1.03] sm:aspect-[1.12/1]"
+          class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
         />
       </button>
-      <div v-else class="flex aspect-square items-center justify-center bg-section text-sm text-ink-3">照片準備中</div>
+      <div v-else class="flex aspect-[4/3] items-center justify-center bg-section text-sm text-ink-3">照片準備中</div>
       <figcaption class="mt-4">
         <p class="text-[10px] font-bold tracking-[0.2em] text-brand">{{ featured.countryEn }}</p>
         <p class="mt-1 font-serif text-xl font-semibold text-ink">{{ featured.country }} {{ featured.site }}</p>
-        <p v-if="featured.caption" class="mt-1 text-xs text-ink-3">{{ featured.caption }}</p>
       </figcaption>
     </figure>
 
@@ -66,7 +65,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
   </div>
 
   <!-- 其他潛點 -->
-  <div class="grid grid-cols-2 items-start gap-x-4 gap-y-8 sm:grid-cols-3 md:gap-x-6">
+  <div class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:gap-x-6">
     <figure v-for="spot in others" :key="spot.file" class="min-w-0">
       <button
         v-if="spot.src"
@@ -79,18 +78,19 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
           :src="spot.src"
           :alt="`${spot.country} ${spot.site}${spot.caption ? '：' + spot.caption : ''}`"
           loading="lazy"
-          class="block h-auto w-full transition duration-500 group-hover:scale-[1.03]"
+          class="block aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
         />
       </button>
       <div v-else class="flex aspect-[4/3] items-center justify-center bg-section text-sm text-ink-3">照片準備中</div>
       <figcaption class="mt-3">
         <p class="text-[10px] font-bold tracking-[0.2em] text-brand">{{ spot.countryEn }}</p>
         <p class="mt-1 font-serif text-sm font-semibold text-ink md:text-base">{{ spot.country }} {{ spot.site }}</p>
-        <p v-if="spot.caption" class="mt-0.5 text-[11px] text-ink-3">{{ spot.caption }}</p>
       </figcaption>
     </figure>
+
+    <!-- 額外的格子（例如潛水證照），排在照片之後補滿最後一排 -->
+    <slot />
   </div>
-  <p data-print="hide" class="mt-6 text-right text-[11px] text-ink-3">點照片可以放大<span class="max-md:hidden">，方向鍵切換、Esc 關閉</span></p>
 
   <Teleport to="body">
     <div

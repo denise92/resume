@@ -10,7 +10,6 @@ export const student = {
   studentId: '114222362',
   school: '國立空中大學',
   department: '管理與資訊學系',
-  status: '在學中，預計 2029 年畢業',
   profileImg,
   coverImg,
 }
@@ -59,8 +58,8 @@ export const diving = {
   },
 }
 
-// 首屏大圖要用的潛點（對應 spots 的 file）
-export const featuredSpotFile = 'banda.jpg'
+// 潛水區塊放大的主視覺（對應 spots 的 file），旁邊放潛水故事，所以用故事發生的馬爾地夫
+export const featuredSpotFile = 'maldives.jpg'
 
 // 自動讀取 diving 資料夾內的照片（支援 webp / jpg / jpeg / png）
 const divingImages = import.meta.glob<string>('../assets/images/diving/*.{webp,jpg,jpeg,png}', {
