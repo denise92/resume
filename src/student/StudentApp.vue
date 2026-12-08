@@ -152,10 +152,10 @@ const pad = (n: number) => String(n).padStart(2, '0')
               <p class="text-xs font-semibold text-brand">{{ pad(i + 1) }} / {{ f.label }}</p>
               <p class="mt-1.5 text-sm leading-7 text-ink-2">{{ f.text }}</p>
             </li>
-            <!-- 登入與 PWA 說明：接在功能後面，補滿最後一排 -->
-            <li class="border-b border-line-soft py-5 lg:col-span-2">
-              <p class="text-xs font-semibold text-brand">登入與安裝</p>
-              <p class="mt-1.5 text-sm leading-7 text-ink-2">{{ nouHelper.note }}</p>
+            <!-- 登入方式、加入主畫面：接在功能後面編號，補滿最後一排 -->
+            <li v-for="(e, k) in nouHelper.extras" :key="e.label" class="border-b border-line-soft py-5">
+              <p class="text-xs font-semibold text-brand">{{ pad(nouHelper.features.length + k + 1) }} / {{ e.label }}</p>
+              <p class="mt-1.5 text-sm leading-7 text-ink-2">{{ e.text }}</p>
             </li>
           </ol>
         </div>

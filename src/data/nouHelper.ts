@@ -25,6 +25,13 @@ export const nouHelper = {
     { label: '二手書交流', text: '學員之間買賣、交換教科書，有配對通知。' },
     { label: '課表分享', text: '一鍵產生修課清單連結，同學可直接匯入。' },
   ],
-  note: '支援 LINE / email 登入。網站採用 PWA（Progressive Web App）技術，可以加到手機主畫面，像 App 一樣開啟使用（非原生 iOS / Android App）。',
+  // 登入與安裝方式：履歷頁接成一段顯示，空大頁拆成兩格
+  extras: [
+    { label: '登入方式', text: '支援 LINE / email 登入。' },
+    {
+      label: '加入主畫面（PWA）',
+      text: '網站採用 PWA（Progressive Web App）技術，可以加到手機主畫面，像 App 一樣開啟使用（非原生 iOS / Android App）。',
+    },
+  ],
   tags: ['Vue 3', 'TypeScript', 'Tailwind CSS', 'PWA', 'Python / FastAPI', 'Linux / Nginx', 'Docker Compose'],
 }
