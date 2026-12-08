@@ -94,8 +94,9 @@ const pad = (n: number) => String(n).padStart(2, '0')
             <h2 class="mt-2 font-serif text-3xl font-semibold tracking-wide text-ink md:text-4xl">個人專案</h2>
           </header>
 
-          <div class="grid items-start gap-8 sm:grid-cols-[0.9fr_1.1fr] md:gap-12">
-            <div class="print-avoid">
+          <!-- 左右兩欄等高：左邊文字，右邊截圖隨左欄高度伸縮，按鈕對齊底部 -->
+          <div class="grid gap-8 sm:grid-cols-[0.9fr_1.1fr] md:gap-12">
+            <div class="print-avoid flex flex-col">
               <div class="flex items-center gap-4">
                 <img :src="nouHelper.logo" alt="" class="h-14 w-14 rounded-xl bg-section p-2" />
                 <div>
@@ -103,33 +104,25 @@ const pad = (n: number) => String(n).padStart(2, '0')
                   <p class="mt-0.5 text-xs text-ink-3">{{ nouHelper.status }}</p>
                 </div>
               </div>
-              <p class="mt-6 text-sm leading-8 text-ink-2">{{ nouHelper.intro }}</p>
+              <p class="mb-6 mt-6 text-sm leading-8 text-ink-2">{{ nouHelper.intro }}</p>
 
               <!-- 使用技術 -->
-              <div class="mt-6 border-t border-line-soft pt-5">
+              <div class="mt-auto border-t border-line-soft pt-5">
                 <p class="text-[10px] font-bold tracking-[0.2em] text-brand">TECH STACK</p>
                 <div class="mt-3 flex flex-wrap gap-1.5">
                   <span v-for="tag in nouHelper.tags" :key="tag" class="rounded-sm bg-section px-2.5 py-1 text-xs font-medium text-brand-hover">{{ tag }}</span>
                 </div>
               </div>
 
-              <div class="mt-6">
-                <a
-                  :href="nouHelper.url"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-print="hide"
-                  class="inline-flex items-center rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed"
-                >前往網站 ↗&#xFE0E;</a>
-              </div>
             </div>
 
-            <!-- 網站截圖：外框做成簡單的瀏覽器視窗 -->
+            <!-- 網站截圖：外框做成簡單的瀏覽器視窗；下方是前往網站按鈕 -->
+            <div class="flex flex-col gap-5">
             <a
               :href="nouHelper.url"
               target="_blank"
               rel="noopener noreferrer"
-              class="no-print-url print-avoid group block overflow-hidden rounded-lg border border-line bg-card shadow-sm"
+              class="no-print-url print-avoid group flex flex-1 flex-col overflow-hidden rounded-lg border border-line bg-card shadow-sm"
               :aria-label="`開啟 ${nouHelper.name}`"
             >
               <span class="flex items-center gap-1.5 border-b border-line-soft bg-muted px-3 py-2">
@@ -138,12 +131,23 @@ const pad = (n: number) => String(n).padStart(2, '0')
                 <span class="h-2.5 w-2.5 rounded-full bg-line"></span>
                 <span class="ml-2 truncate text-[11px] text-ink-3">{{ nouHelper.host }}</span>
               </span>
-              <img
-                :src="nouHelper.screenshot"
-                :alt="`${nouHelper.name} 首頁：學分計算器`"
-                class="block w-full transition duration-500 group-hover:scale-[1.02]"
-              />
+              <span class="relative block aspect-[1280/620] overflow-hidden sm:aspect-auto sm:min-h-48 sm:flex-1">
+                <img
+                  :src="nouHelper.screenshot"
+                  :alt="`${nouHelper.name} 首頁：學分計算器`"
+                  class="absolute inset-0 h-full w-full object-cover object-left-top transition duration-500 group-hover:scale-[1.02]"
+                />
+              </span>
             </a>
+            <div data-print="hide">
+              <a
+                :href="nouHelper.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed"
+              >前往網站 ↗&#xFE0E;</a>
+            </div>
+            </div>
           </div>
 
           <!-- 功能 -->

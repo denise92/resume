@@ -33,7 +33,6 @@ export type Job = {
   bullets?: { label: string; text: string }[]
   // 空大自我介紹頁用的精簡版（只刪減、不新增事實）；履歷頁仍用 summary / bullets
   brief: string
-  briefBullets?: { label: string; text: string }[]
   sites: JobSite[]
   tags: JobTag[]
 }
@@ -50,12 +49,6 @@ export const jobs: Job[] = [
     tone: 'latest',
     brief:
       '以 Python（FastAPI）、PostgreSQL 與 Docker 重寫電子發票、物流與廣告數據系統，延續先前在 a.m.z 以 PHP 建置第一代的經驗，改善背景排程與失敗重試、對帳自動化，以及新增物流商的擴充性。',
-    briefBullets: [
-      { label: '電子發票', text: '平均每天自動開立 100 張以上，失敗時自動重試並通知，月底自動產出對帳報表。' },
-      { label: '物流', text: '串接 7-11、全家等四大超商與黑貓、新竹等 6 家宅配，共 10 家物流商，同步出貨並追蹤配送狀態。' },
-      { label: '廣告', text: '以 OAuth 串接 Meta / Google Ads API，統一管理旗下粉絲專頁與廣告帳號，每日拉回成效數據並產出營運報表。' },
-      { label: '全程負責', text: '從需求訪談、設計、開發到上線與維運。' },
-    ],
     summary:
       '以 Python（FastAPI）+ PostgreSQL + Docker 重寫電子發票、物流與廣告數據系統。延續我在 a.m.z 以 PHP 建置第一代的經驗，這次改善了背景排程與失敗重試、對帳自動化，以及新增物流商的擴充性。',
     bullets: [
