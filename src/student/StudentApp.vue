@@ -27,7 +27,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
 
     <main>
       <!-- 首屏：姓名、學校、學號、大頭照 -->
-      <section class="pb-16 pt-28 md:pb-20 md:pt-36">
+      <section class="pb-12 pt-24 md:pb-16 md:pt-28">
         <!-- 左右等高：左欄姓名靠上、學校學號靠下，和右邊照片上下對齊 -->
         <div class="mx-auto grid max-w-6xl gap-10 px-5 sm:grid-cols-[1.15fr_0.85fr] md:gap-20 md:px-8">
           <div class="flex flex-col">
@@ -49,7 +49,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
             <img
               :src="student.profileImg"
               :alt="`${student.name}的潛水照`"
-              class="mx-auto aspect-square w-full max-w-[300px] object-cover sm:ml-auto sm:mr-0 md:max-w-[390px]"
+              class="mx-auto aspect-square w-full max-w-[240px] object-cover sm:ml-auto sm:mr-0 md:max-w-[300px]"
             />
           </div>
         </div>
