@@ -282,7 +282,8 @@ const pad = (n: number) => String(n).padStart(2, '0')
     </main>
 
     <footer class="border-t border-line py-9">
-      <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-5 md:flex-row md:items-center md:px-8">
+      <!-- 文字靠左，右側留空間給右下角的返回頁首按鈕 -->
+      <div class="mx-auto flex max-w-6xl flex-col items-start gap-3 px-5 pr-20 md:flex-row md:items-baseline md:gap-6 md:px-8 md:pr-24">
         <p class="font-serif font-semibold text-brand">{{ student.name }} <span class="text-xs tracking-[0.2em]">{{ student.nameEn.toUpperCase() }}</span></p>
         <p class="text-xs text-ink-3">© {{ currentYear }} {{ student.name }}｜{{ student.school }} {{ student.department }}</p>
       </div>
