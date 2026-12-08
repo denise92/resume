@@ -137,7 +137,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
                   <p class="mt-0.5 text-xs text-ink-3">{{ nouHelper.status }}</p>
                 </div>
               </div>
-              <p class="mb-6 mt-6 text-sm leading-8 text-ink-2">{{ nouHelper.intro }}</p>
+              <p class="mb-6 mt-6 text-sm leading-8 text-ink-2">{{ nouHelper.about }}</p>
 
               <!-- 使用技術 -->
               <div class="mt-auto border-t border-line-soft pt-5">
