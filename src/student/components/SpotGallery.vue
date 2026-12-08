@@ -111,7 +111,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
       <figure class="max-w-4xl">
         <img :src="active.src" :alt="`${active.country} ${active.site}`" class="max-h-[80vh] w-auto object-contain shadow-2xl" />
         <figcaption class="mt-3 text-center text-sm text-white/85">
-          {{ active.country }} {{ active.site }}<template v-if="active.caption">｜{{ active.caption }}</template>
+          {{ active.country }} {{ active.site }}
         </figcaption>
       </figure>
       <button
