@@ -28,15 +28,16 @@ const pad = (n: number) => String(n).padStart(2, '0')
     <main>
       <!-- 首屏：姓名、學校、學號、大頭照 -->
       <section class="pb-16 pt-28 md:pb-20 md:pt-36">
-        <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:grid-cols-[1.15fr_0.85fr] md:gap-20 md:px-8">
-          <div>
+        <!-- 左右等高：左欄姓名靠上、學校學號靠下，和右邊照片上下對齊 -->
+        <div class="mx-auto grid max-w-6xl gap-10 px-5 sm:grid-cols-[1.15fr_0.85fr] md:gap-20 md:px-8">
+          <div class="flex flex-col">
             <p class="eyebrow">HELLO, I'M {{ student.nameEn.toUpperCase() }}</p>
             <h1 class="mt-5 font-serif text-6xl font-semibold leading-tight tracking-wide text-ink md:text-7xl">
               {{ student.name }}
               <span class="mt-2 block text-2xl font-medium text-brand md:text-3xl">{{ student.nameEn }}</span>
             </h1>
 
-            <dl class="mt-8 grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-t border-line pt-6 text-sm">
+            <dl class="mt-8 grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-t border-line pt-6 text-sm sm:mt-auto">
               <dt class="text-ink-3">學校</dt>
               <dd class="text-ink">{{ student.school }} {{ student.department }}</dd>
               <dt class="text-ink-3">學號</dt>
