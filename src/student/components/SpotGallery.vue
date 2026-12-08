@@ -3,6 +3,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { photoSrc, type DiveSpot } from '../data'
+import { vReveal } from '../reveal'
 
 const props = defineProps<{ spots: DiveSpot[]; featuredFile?: string }>()
 
@@ -40,11 +41,11 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
 <template>
   <!-- 主視覺 + 旁欄 -->
   <div v-if="featured" class="mb-10 grid gap-6 sm:grid-cols-[1.35fr_0.65fr] md:gap-8">
-    <figure class="min-w-0">
+    <figure v-reveal class="min-w-0">
       <button
         v-if="featured.src"
         type="button"
-        class="group block w-full cursor-zoom-in overflow-hidden bg-section"
+        class="group block w-full cursor-zoom-in overflow-hidden bg-section transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-brand/15"
         :aria-label="`放大 ${featured.country} ${featured.site} 的照片`"
         @click="open(featured.file)"
       >
@@ -66,11 +67,11 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
 
   <!-- 其他潛點 -->
   <div class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:gap-x-6">
-    <figure v-for="spot in others" :key="spot.file" class="min-w-0">
+    <figure v-for="(spot, i) in others" :key="spot.file" v-reveal="i % 3" class="min-w-0">
       <button
         v-if="spot.src"
         type="button"
-        class="group block w-full cursor-zoom-in overflow-hidden bg-section"
+        class="group block w-full cursor-zoom-in overflow-hidden bg-section transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-brand/15"
         :aria-label="`放大 ${spot.country} ${spot.site} 的照片`"
         @click="open(spot.file)"
       >
