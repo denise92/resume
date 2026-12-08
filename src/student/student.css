@@ -8,6 +8,22 @@
 
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
+/* 很淡的紙張紋理：只用 CSS 漸層，不載入圖片 */
+.paper {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgb(129 180 106 / 0.07) 0, transparent 32%),
+    radial-gradient(circle at 88% 62%, rgb(93 127 65 / 0.05) 0, transparent 28%),
+    radial-gradient(circle at 30% 92%, rgb(255 166 65 / 0.04) 0, transparent 24%);
+  background-attachment: fixed;
+}
+
+/* 連結文字：滑鼠移過時底線由左往右展開 */
+.link-line {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size 0.3s ease;
+}
+.group:hover .link-line { background-size: 100% 1px; }
+
 /* 區塊上方的英文小標，例如「02 / EXPERIENCE」 */
 .eyebrow {
   font-size: 11px;
@@ -23,7 +39,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   html { scroll-behavior: auto; font-size: 12px; }
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-  [data-print="hide"] { display: none !important; }
+  [data-print="hide"], .decor { display: none !important; }
+  .paper { background-image: none !important; }
 
   /* 紙張用白底；區塊色塊改成白底，避免頁面邊緣出現色塊邊界 */
   #top, #top section, #top footer { background: #fff !important; }

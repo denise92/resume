@@ -24,16 +24,16 @@ const pad = (n: number) => String(n).padStart(2, '0')
 </script>
 
 <template>
-  <div id="top" class="min-h-screen bg-page font-sans text-ink selection:bg-brand-soft selection:text-white">
+  <div id="top" class="paper min-h-screen bg-page font-sans text-ink selection:bg-brand-soft selection:text-white">
     <NavBar />
 
     <main>
       <!-- 首屏：姓名、學校、學號、大頭照 -->
       <section class="pb-16 pt-28 md:pb-20 md:pt-36">
         <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:grid-cols-[1.15fr_0.85fr] md:gap-20 md:px-8">
-          <div class="order-2 sm:order-1">
+          <div>
             <p class="eyebrow">HELLO, I'M {{ student.nameEn.toUpperCase() }}</p>
-            <h1 class="mt-5 font-serif text-5xl font-semibold leading-tight tracking-wide text-ink md:text-6xl">
+            <h1 class="mt-5 font-serif text-6xl font-semibold leading-tight tracking-wide text-ink md:text-7xl">
               {{ student.name }}
               <span class="mt-2 block text-2xl font-medium text-brand md:text-3xl">{{ student.nameEn }}</span>
             </h1>
@@ -46,7 +46,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
             </dl>
           </div>
 
-          <div class="order-1 sm:order-2">
+          <div>
             <img
               :src="student.profileImg"
               :alt="`${student.name}的潛水照`"
@@ -108,9 +108,15 @@ const pad = (n: number) => String(n).padStart(2, '0')
               <p class="mt-6 text-sm leading-8 text-ink-2">{{ nouHelper.intro }}</p>
 
               <div class="mt-6 flex flex-wrap items-stretch gap-4">
-                <div v-if="learnerCount" class="bg-accent px-5 py-3 text-ink">
-                  <span class="font-serif text-4xl font-semibold">{{ learnerCount }}</span>
-                  <span class="ml-1 text-sm">位學員</span>
+                <div class="flex bg-accent text-ink">
+                  <p v-if="learnerCount" class="px-5 py-3">
+                    <span class="font-serif text-4xl font-semibold">{{ learnerCount }}</span>
+                    <span class="ml-1 text-sm">位學員</span>
+                  </p>
+                  <p class="border-l border-ink/15 px-5 py-3">
+                    <span class="font-serif text-4xl font-semibold">{{ nouHelper.features.length }}</span>
+                    <span class="ml-1 text-sm">項功能</span>
+                  </p>
                 </div>
                 <a
                   :href="nouHelper.url"
@@ -171,13 +177,29 @@ const pad = (n: number) => String(n).padStart(2, '0')
       </section>
 
       <!-- 潛水興趣 -->
-      <section id="diving" class="py-16 md:py-24">
-        <div class="mx-auto max-w-6xl px-5 md:px-8">
+      <section id="diving" class="relative overflow-hidden py-16 md:py-24">
+        <!-- 裝飾：自己畫的海底等深線（SVG），列印時隱藏 -->
+        <svg
+          class="decor pointer-events-none absolute -right-24 -top-10 w-[520px] text-brand-soft opacity-40 max-sm:-right-40 max-sm:w-[360px]"
+          viewBox="0 0 400 300"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.2"
+          aria-hidden="true"
+        >
+          <path d="M210 40c60-14 120 6 150 48s22 104-24 136-128 40-178 14S82 150 104 104s46-50 106-64Z" />
+          <path d="M214 70c44-10 86 6 106 36s14 74-20 96-92 26-126 8-48-58-34-88 30-42 74-52Z" />
+          <path d="M218 100c30-6 56 4 68 24s8 46-14 60-58 16-80 4-30-36-20-56 18-26 46-32Z" />
+          <path d="M222 128c16-3 30 3 36 14s4 24-8 31-30 8-42 1-16-19-10-30 10-13 24-16Z" />
+          <path d="M40 250c40-16 90-20 140-8s100 34 160 20" />
+          <path d="M20 280c50-18 110-22 170-8s110 30 190 16" />
+        </svg>
+        <div class="relative mx-auto max-w-6xl px-5 md:px-8">
           <header class="section-head mb-6">
             <p class="eyebrow">04 / DIVING</p>
             <h2 class="mt-2 font-serif text-3xl font-semibold tracking-wide text-ink md:text-4xl">潛水興趣</h2>
           </header>
-          <p class="mb-10 max-w-3xl font-serif text-lg leading-relaxed text-ink md:text-xl md:leading-relaxed">
+          <p class="section-head mb-10 max-w-3xl font-serif text-lg leading-relaxed text-ink md:text-xl md:leading-relaxed">
             {{ introLead }}<span class="text-brand">{{ introHighlight }}</span>
           </p>
 
@@ -232,7 +254,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
               >
                 <span class="text-xs font-bold text-brand">{{ pad(i + 1) }}</span>
                 <span>
-                  <span class="block font-semibold text-ink group-hover:text-brand">{{ link.label }}</span>
+                  <span class="block font-semibold text-ink group-hover:text-brand"><span class="link-line">{{ link.label }}</span></span>
                   <span class="mt-1 block text-xs text-ink-3">{{ link.desc }}</span>
                   <span class="print-url hidden break-all text-xs text-ink-3">{{ absUrl(link.href) }}</span>
                 </span>
