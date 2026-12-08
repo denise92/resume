@@ -3,6 +3,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { jobs, type Job } from '../../data/experience'
+import { vReveal } from '../reveal'
 
 // 近期（tone 為 latest / recent）詳列，其餘濃縮成一行
 const isRecent = (job: Job) => job.tone === 'latest' || job.tone === 'recent'
@@ -22,24 +23,24 @@ const groups = computed(() => [
       </p>
 
       <ol>
-        <li v-for="(job, i) in group.items" :key="job.company + job.start" class="flex">
+        <li v-for="(job, i) in group.items" :key="job.company + job.start" v-reveal class="flex">
           <!-- 桌機：左側期間 -->
           <div class="hidden w-36 shrink-0 pr-5 text-right text-xs leading-relaxed sm:block" :class="group.key === 'recent' ? 'pt-0.5' : ''">
             <p class="font-semibold" :class="group.key === 'recent' ? 'text-brand' : 'text-ink-2'">{{ job.start }} ～ {{ job.end }}</p>
             <p class="text-ink-3">{{ job.duration }}</p>
           </div>
 
-          <!-- 時間軸：直線＋節點（近期大而深，早期小而淺） -->
+          <!-- 時間軸：直線＋節點（近期大而深，早期小而淺）；捲到時直線畫出、節點彈出（student.css） -->
           <div class="relative w-5 shrink-0" aria-hidden="true">
             <span
-              class="absolute left-1/2 w-px -translate-x-1/2 bg-brand-soft/70"
+              class="tl-line absolute left-1/2 w-px -translate-x-1/2 bg-brand-soft/70"
               :class="[i === 0 ? 'top-2' : 'top-0', i === group.items.length - 1 ? 'h-2' : 'bottom-0']"
             ></span>
             <span
               v-if="group.key === 'recent'"
-              class="absolute left-1/2 top-1 h-3 w-3 -translate-x-1/2 rounded-full bg-brand ring-4 ring-section"
+              class="tl-dot absolute left-1/2 top-1 h-3 w-3 -translate-x-1/2 rounded-full bg-brand ring-4 ring-section"
             ></span>
-            <span v-else class="absolute left-1/2 top-1.5 h-2 w-2 -translate-x-1/2 rounded-full bg-brand-soft ring-4 ring-section"></span>
+            <span v-else class="tl-dot absolute left-1/2 top-1.5 h-2 w-2 -translate-x-1/2 rounded-full bg-brand-soft ring-4 ring-section"></span>
           </div>
 
           <!-- 近期：完整內容 -->

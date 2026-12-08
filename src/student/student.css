@@ -32,6 +32,70 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   color: var(--color-brand);
 }
 
+/* ===== 動態效果 =====
+   全部只動 opacity / transform 類屬性，避免重新排版；列印與「減少動態效果」時關閉（見檔案最後） */
+
+/* 捲動淡入：由 v-reveal（reveal.ts）加上 .reveal，捲進畫面時加 .is-in */
+.reveal { opacity: 0; }
+.reveal.is-in { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms) both; }
+
+/* 首屏開場：依 --d 的延遲依序浮現 */
+.rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 首屏背景：兩團很淡的綠色光暈緩慢飄移 */
+.glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  pointer-events: none;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(40px, 30px) scale(1.12); }
+}
+
+/* 工作經歷時間軸：捲到該段時直線由上往下畫出、節點彈出 */
+.reveal .tl-line { scale: 1 0; transform-origin: top; }
+.reveal.is-in .tl-line { animation: draw-y 0.9s ease-out var(--reveal-delay, 0ms) both; }
+.reveal .tl-dot { scale: 0; }
+.reveal.is-in .tl-dot { animation: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--reveal-delay, 0ms) + 0.25s) both; }
+@keyframes draw-y { from { scale: 1 0; } to { scale: 1 1; } }
+@keyframes pop { from { scale: 0; } to { scale: 1; } }
+
+/* 潛水區：等深線緩慢漂動，氣泡由下往上浮 */
+.sway { animation: sway 14s ease-in-out infinite alternate; }
+@keyframes sway {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to { transform: translate(-24px, 14px) rotate(-3deg); }
+}
+.bubble {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid rgb(129 180 106 / 0.45);
+  background: radial-gradient(circle at 30% 30%, rgb(255 255 255 / 0.8), rgb(129 180 106 / 0.12));
+  pointer-events: none;
+  animation: bubble var(--dur, 14s) linear var(--delay, 0s) infinite;
+}
+@keyframes bubble {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10% { opacity: 0.9; }
+  50% { transform: translate(12px, -20vh); }
+  90% { opacity: 0.6; }
+  100% { transform: translate(-6px, -40vh); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise, .glow, .sway { animation: none; }
+  .bubble { display: none; }
+}
+
 /* 列印 / 存成 PDF：白底、隱藏導覽與按鈕、照片與清單項目不跨頁、外部連結印出網址 */
 @media print {
   @page { size: A4; margin: 12mm; }
@@ -61,6 +125,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   h2, h3, .section-head { break-after: avoid; }
 
   /* 動畫與 hover 放大在紙上沒有意義 */
-  * { transition: none !important; }
+  * { transition: none !important; animation: none !important; }
+  .reveal { opacity: 1 !important; }
+  .reveal .tl-line, .reveal .tl-dot { scale: 1 !important; }
   img { transform: none !important; }
 }

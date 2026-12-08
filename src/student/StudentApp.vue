@@ -8,6 +8,7 @@ import SpotGallery from './components/SpotGallery.vue'
 import StudentExperience from './components/StudentExperience.vue'
 import BackToTop from './components/BackToTop.vue'
 import TodoText from './components/TodoText.vue'
+import { vReveal } from './reveal'
 
 const currentYear = new Date().getFullYear()
 
@@ -15,6 +16,17 @@ const currentYear = new Date().getFullYear()
 const [introLead, ...introRest] = diving.intro.split(/(?<=。)/)
 const introHighlight = introRest.join('')
 
+
+// 潛水區背景氣泡：起點位置、大小、上浮時間、起始延遲（純裝飾；後三顆手機不顯示）
+const bubbles = [
+  { left: '6%', bottom: '8%', size: 10, dur: 16, delay: 0 },
+  { left: '22%', bottom: '55%', size: 6, dur: 12, delay: 4 },
+  { left: '46%', bottom: '72%', size: 9, dur: 15, delay: 2 },
+  { left: '88%', bottom: '40%', size: 8, dur: 14, delay: 6 },
+  { left: '64%', bottom: '20%', size: 12, dur: 17, delay: 9 },
+  { left: '94%', bottom: '78%', size: 7, dur: 13, delay: 1 },
+  { left: '3%', bottom: '62%', size: 11, dur: 19, delay: 11 },
+]
 
 // 列印時在站內連結下方印出完整網址（外部連結由 CSS 自動印出）
 const absUrl = (href: string) => new URL(href, window.location.href).href
@@ -27,17 +39,22 @@ const pad = (n: number) => String(n).padStart(2, '0')
 
     <main>
       <!-- 首屏：姓名、學校、學號、大頭照 -->
-      <section class="pb-12 pt-24 md:pb-16 md:pt-28">
+      <section class="relative overflow-hidden pb-12 pt-24 md:pb-16 md:pt-28">
+        <!-- 背景光暈：很淡的綠色，緩慢飄移，列印時隱藏 -->
+        <div class="decor pointer-events-none absolute inset-0" aria-hidden="true">
+          <span class="glow -left-24 top-10 h-72 w-72 bg-brand-soft/25"></span>
+          <span class="glow right-[8%] top-1/3 h-64 w-64 bg-brand-soft/20 [animation-delay:-9s]"></span>
+        </div>
         <!-- 左右等高：左欄姓名靠上、學校學號靠下，和右邊照片上下對齊 -->
-        <div class="mx-auto grid max-w-6xl gap-10 px-5 sm:grid-cols-[1.15fr_0.85fr] md:gap-20 md:px-8">
+        <div class="relative mx-auto grid max-w-6xl gap-10 px-5 sm:grid-cols-[1.15fr_0.85fr] md:gap-20 md:px-8">
           <div class="flex flex-col">
-            <p class="eyebrow">HELLO, I'M {{ student.nameEn.toUpperCase() }}</p>
-            <h1 class="mt-5 font-serif text-6xl font-semibold leading-tight tracking-wide text-ink md:text-7xl">
+            <p class="eyebrow rise">HELLO, I'M {{ student.nameEn.toUpperCase() }}</p>
+            <h1 class="rise mt-5 font-serif [--d:120ms] text-6xl font-semibold leading-tight tracking-wide text-ink md:text-7xl">
               {{ student.name }}
               <span class="mt-2 block text-2xl font-medium text-brand md:text-3xl">{{ student.nameEn }}</span>
             </h1>
 
-            <dl class="mt-8 grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-t border-line pt-6 text-sm sm:mt-auto">
+            <dl class="rise mt-8 grid grid-cols-[auto_1fr] [--d:320ms] gap-x-5 gap-y-2 border-t border-line pt-6 text-sm sm:mt-auto">
               <dt class="text-ink-3">學校</dt>
               <dd class="text-ink">{{ student.school }} {{ student.department }}</dd>
               <dt class="text-ink-3">學號</dt>
@@ -45,7 +62,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
             </dl>
           </div>
 
-          <div>
+          <div class="rise [--d:220ms]">
             <img
               :src="student.profileImg"
               :alt="`${student.name}的潛水照`"
@@ -58,13 +75,13 @@ const pad = (n: number) => String(n).padStart(2, '0')
       <!-- 關於我：學習、工作 -->
       <section id="about" class="bg-section py-16 md:py-24">
         <div class="mx-auto max-w-6xl px-5 md:px-8">
-          <header class="section-head mb-10">
+          <header v-reveal class="section-head mb-10">
             <p class="eyebrow">01 / ABOUT ME</p>
             <h2 class="mt-2 font-serif text-3xl font-semibold tracking-wide text-ink md:text-4xl">關於我</h2>
           </header>
 
           <div class="grid gap-5 sm:grid-cols-2 md:gap-6">
-            <article class="flex flex-col bg-card p-7 md:p-9">
+            <article v-reveal class="flex flex-col bg-card p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-brand/10 md:p-9">
               <p class="text-xs font-bold tracking-[0.2em] text-brand">EDUCATION</p>
               <h3 class="mt-5 font-serif text-xl font-semibold text-ink">學習</h3>
               <p class="mt-3 flex-1 text-sm leading-8 text-ink-2">{{ study.summary }}</p>
@@ -74,7 +91,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
               </div>
             </article>
 
-            <article class="flex flex-col bg-card p-7 md:p-9">
+            <article v-reveal="1" class="flex flex-col bg-card p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-brand/10 md:p-9">
               <p class="text-xs font-bold tracking-[0.2em] text-brand">CAREER</p>
               <h3 class="mt-5 font-serif text-xl font-semibold text-ink">工作</h3>
               <p class="mt-3 flex-1 text-sm leading-8 text-ink-2">{{ work.summary }}</p>
@@ -90,14 +107,14 @@ const pad = (n: number) => String(n).padStart(2, '0')
       <!-- 個人專案：空大學習助手平台 -->
       <section id="project" class="py-16 md:py-24">
         <div class="mx-auto max-w-6xl px-5 md:px-8">
-          <header class="section-head mb-10">
+          <header v-reveal class="section-head mb-10">
             <p class="eyebrow">02 / SIDE PROJECT</p>
             <h2 class="mt-2 font-serif text-3xl font-semibold tracking-wide text-ink md:text-4xl">個人專案</h2>
           </header>
 
           <!-- 左右兩欄等高：左邊文字，右邊截圖隨左欄高度伸縮，按鈕對齊底部 -->
           <div class="grid gap-8 sm:grid-cols-[0.9fr_1.1fr] md:gap-12">
-            <div class="print-avoid flex flex-col">
+            <div v-reveal class="print-avoid flex flex-col">
               <div class="flex items-center gap-4">
                 <img :src="nouHelper.logo" alt="" class="h-14 w-14 rounded-xl bg-section p-2" />
                 <div>
@@ -118,12 +135,12 @@ const pad = (n: number) => String(n).padStart(2, '0')
             </div>
 
             <!-- 網站截圖：外框做成簡單的瀏覽器視窗；下方是前往網站按鈕 -->
-            <div class="flex flex-col gap-5">
+            <div v-reveal="1" class="flex flex-col gap-5">
             <a
               :href="nouHelper.url"
               target="_blank"
               rel="noopener noreferrer"
-              class="no-print-url print-avoid group flex flex-1 flex-col overflow-hidden rounded-lg border border-line bg-card shadow-sm"
+              class="no-print-url print-avoid group flex flex-1 flex-col overflow-hidden rounded-lg border border-line bg-card shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-brand/10"
               :aria-label="`開啟 ${nouHelper.name}`"
             >
               <span class="flex items-center gap-1.5 border-b border-line-soft bg-muted px-3 py-2">
@@ -153,12 +170,12 @@ const pad = (n: number) => String(n).padStart(2, '0')
 
           <!-- 功能 -->
           <ol class="mt-12 grid gap-x-8 border-t-2 border-brand sm:grid-cols-2 lg:grid-cols-3">
-            <li v-for="(f, i) in nouHelper.features" :key="f.label" class="border-b border-line-soft py-5">
+            <li v-for="(f, i) in nouHelper.features" :key="f.label" v-reveal="i % 3" class="border-b border-line-soft py-5">
               <p class="text-xs font-semibold text-brand">{{ pad(i + 1) }} / {{ f.label }}</p>
               <p class="mt-1.5 text-sm leading-7 text-ink-2">{{ f.text }}</p>
             </li>
             <!-- 登入方式、加入主畫面：接在功能後面編號，補滿最後一排 -->
-            <li v-for="(e, k) in nouHelper.extras" :key="e.label" class="border-b border-line-soft py-5">
+            <li v-for="(e, k) in nouHelper.extras" :key="e.label" v-reveal="(nouHelper.features.length + k) % 3" class="border-b border-line-soft py-5">
               <p class="text-xs font-semibold text-brand">{{ pad(nouHelper.features.length + k + 1) }} / {{ e.label }}</p>
               <p class="mt-1.5 text-sm leading-7 text-ink-2">{{ e.text }}</p>
             </li>
@@ -169,7 +186,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
       <!-- 工作經歷 -->
       <section id="experience" class="bg-section py-16 md:py-24">
         <div class="mx-auto max-w-6xl px-5 md:px-8">
-          <header class="section-head mb-10">
+          <header v-reveal class="section-head mb-10">
             <p class="eyebrow">03 / EXPERIENCE</p>
             <h2 class="mt-2 font-serif text-3xl font-semibold tracking-wide text-ink md:text-4xl">工作經歷</h2>
           </header>
@@ -181,7 +198,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
       <section id="diving" class="relative overflow-hidden py-16 md:py-24">
         <!-- 裝飾：自己畫的海底等深線（SVG），列印時隱藏 -->
         <svg
-          class="decor pointer-events-none absolute -right-24 -top-10 w-[520px] text-brand-soft opacity-40 max-sm:-right-40 max-sm:w-[360px]"
+          class="decor sway pointer-events-none absolute -right-24 -top-10 w-[520px] text-brand-soft opacity-40 max-sm:-right-40 max-sm:w-[360px]"
           viewBox="0 0 400 300"
           fill="none"
           stroke="currentColor"
@@ -195,19 +212,29 @@ const pad = (n: number) => String(n).padStart(2, '0')
           <path d="M40 250c40-16 90-20 140-8s100 34 160 20" />
           <path d="M20 280c50-18 110-22 170-8s110 30 190 16" />
         </svg>
+        <!-- 裝飾：由下往上浮的氣泡，列印時隱藏 -->
+        <div class="decor pointer-events-none absolute inset-0" aria-hidden="true">
+          <span
+            v-for="(b, i) in bubbles"
+            :key="i"
+            class="bubble"
+            :class="{ 'max-sm:hidden': i >= 4 }"
+            :style="{ left: b.left, bottom: b.bottom, width: `${b.size}px`, height: `${b.size}px`, '--dur': `${b.dur}s`, '--delay': `${b.delay}s` }"
+          ></span>
+        </div>
         <div class="relative mx-auto max-w-6xl px-5 md:px-8">
-          <header class="section-head mb-6">
+          <header v-reveal class="section-head mb-6">
             <p class="eyebrow">04 / DIVING</p>
             <h2 class="mt-2 font-serif text-3xl font-semibold tracking-wide text-ink md:text-4xl">潛水興趣</h2>
           </header>
-          <p class="section-head mb-10 max-w-3xl font-serif text-lg leading-relaxed text-ink md:text-xl md:leading-relaxed">
+          <p v-reveal="1" class="section-head mb-10 max-w-3xl font-serif text-lg leading-relaxed text-ink md:text-xl md:leading-relaxed">
             {{ introLead }}<span class="text-brand">{{ introHighlight }}</span>
           </p>
 
           <SpotGallery :spots="diving.spots" :featured-file="featuredSpotFile">
             <!-- 主視覺（馬爾地夫）旁：這次潛旅的故事 -->
             <template #aside>
-              <article class="flex flex-col justify-center border border-line-soft bg-card p-6 md:p-8">
+              <article v-reveal="1" class="flex flex-col justify-center border border-line-soft bg-card p-6 md:p-8">
                 <p class="eyebrow">MY STORY</p>
                 <p class="mt-1 text-xs text-ink-3">印象最深的一次潛水</p>
                 <h3 class="mt-4 font-serif text-xl font-semibold leading-relaxed text-ink">{{ diving.story.title }}</h3>
@@ -216,7 +243,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
             </template>
 
             <!-- 照片網格最後一格：潛水證照 -->
-            <div class="print-avoid flex flex-col justify-center gap-2 bg-section p-4 sm:p-5">
+            <div v-reveal="2" class="print-avoid flex flex-col justify-center gap-2 bg-section p-4 sm:p-5">
               <p class="text-[10px] font-bold tracking-[0.2em] text-brand">CERTIFICATIONS</p>
               <h3 class="font-serif text-base font-semibold text-ink">潛水證照</h3>
               <ul class="space-y-1.5 text-xs">
@@ -254,13 +281,13 @@ const pad = (n: number) => String(n).padStart(2, '0')
       <!-- 相關連結 -->
       <section id="links" class="bg-section py-16 md:py-24">
         <div class="mx-auto max-w-6xl px-5 md:px-8">
-          <header class="section-head mb-10">
+          <header v-reveal class="section-head mb-10">
             <p class="eyebrow">05 / LINKS</p>
             <h2 class="mt-2 font-serif text-3xl font-semibold tracking-wide text-ink md:text-4xl">相關連結</h2>
           </header>
 
           <ol class="border-t border-line">
-            <li v-for="(link, i) in links" :key="link.href" class="border-b border-line">
+            <li v-for="(link, i) in links" :key="link.href" v-reveal="i" class="border-b border-line">
               <a
                 :href="link.href"
                 :target="link.external ? '_blank' : undefined"
