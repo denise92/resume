@@ -53,10 +53,10 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
       <div data-print="only" class="hidden text-sm mb-4">
         Email：rei7092@gmail.com　｜　LINE：denise92　｜　GitHub：github.com/denise92　｜　線上版：denise92.github.io/resume
       </div>
-      <p class="text-lg md:text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto">
+      <p class="text-lg md:text-xl text-slate-300 leading-relaxed max-w-4xl mx-auto">
         15 年以上軟體開發與系統維運經驗，專精電商營運自動化：電子發票、物流串接與廣告數據整合。我曾在兩家公司從零建置這類核心系統，第一代用 PHP，第二代以 Python (FastAPI) 重新設計，熟悉系統從 0 到 1、再從 1 到 2 的完整演進。
       </p>
-      <p class="text-lg md:text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto">
+      <p class="text-lg md:text-xl text-slate-300 leading-relaxed max-w-4xl mx-auto">
         擅長把營運痛點轉成可維運的系統，涵蓋需求分析、架構設計、API 整合、背景排程與 Linux / Docker 維運，並已將 Claude、Cursor 等 AI 輔助開發工具導入日常開發流程。
       </p>
     </div>
